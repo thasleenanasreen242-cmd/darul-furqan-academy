@@ -13,9 +13,10 @@ const fatiha = [
 ];
 
 export default function QuranBook() {
-  const [turns, setTurns] = useState(0);
+  const [page, setPage] = useState(0);
   const [paused, setPaused] = useState(false);
-  const next = () => setTurns((value) => value + 1);
+
+  const next = () => setPage((value) => (value + 1) % fatiha.length);
 
   useEffect(() => {
     if (paused) return;
@@ -45,18 +46,17 @@ export default function QuranBook() {
             <span className="quran-page-ornament" lang="ar" dir="rtl">۞</span>
           </span>
           <span className="quran-pages quran-pages-right quran-one-page-text">
-            <span className="quran-surah" lang="ar" dir="rtl">
-              {fatiha.map((ayah, index) => (
-                <span className="quran-ayah" key={index}>{ayah}<span className="quran-ayah-number"> ۝{index + 1} </span></span>
-              ))}
+            <span key={page} className="quran-surah quran-single-ayah" lang="ar" dir="rtl">
+              <span className="quran-ayah">{fatiha[page]}<span className="quran-ayah-number"> ۝{page + 1}</span></span>
             </span>
+            <span className="quran-page-count">{page + 1} / 7</span>
           </span>
-          <span key={turns} className="quran-page-turn"><span lang="ar" dir="rtl">۞</span></span>
+          <span key={page} className="quran-page-turn"><span lang="ar" dir="rtl">۞</span></span>
           <span className="quran-spine" />
         </span>
       </button>
       <div className="quran-stand"><i/><b/><em/></div>
-      <span className="quran-hint">SŪRAT AL-FĀTIḤAH · A LIVING QURAN EXPERIENCE</span>
+      <span className="quran-hint">SŪRAT AL-FĀTIḤAH · 7 PAGES · TAP TO TURN</span>
     </div>
   );
 }

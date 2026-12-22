@@ -230,17 +230,3 @@
 @media(max-width:700px){.hero-art{perspective:900px}.mihrab-frame{animation-duration:1.25s}}
 
 
-/* Immersive WebGL academy environment inspired by the Captain B 3D experience */
-.academy-3d-scene{position:fixed;inset:0;z-index:0;height:100svh;width:100%;pointer-events:none;overflow:hidden;background:#031e18}
-.academy-3d-scene canvas{display:block;width:100%;height:100%;opacity:.34}
-.academy-3d-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,30,24,.32),rgba(3,30,24,.08) 45%,rgba(3,30,24,.5)),radial-gradient(ellipse at 50% 45%,transparent 15%,rgba(2,20,16,.42) 100%);pointer-events:none}
-.site-content{position:relative;z-index:1}
-@media(max-width:700px){.academy-3d-scene canvas{opacity:.22}}
-@media(prefers-reduced-motion:reduce){.academy-3d-scene{display:none}}
-
-
-/* Keep the 3D architecture perceptible over every page without hiding content */
-.academy-3d-scene{z-index:2;mix-blend-mode:screen;opacity:.28}
-.academy-3d-scene canvas{opacity:1}
-.academy-3d-vignette{opacity:.45}
-@media(max-width:700px){.academy-3d-scene{opacity:.17}.academy-3d-scene canvas{opacity:1}}

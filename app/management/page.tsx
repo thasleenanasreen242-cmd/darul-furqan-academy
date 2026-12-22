@@ -1,3 +1,7 @@
+import { createPageMetadata } from "../../lib/seo";
+
+export const metadata = createPageMetadata({"title":"Academy Management & Leadership","description":"Meet the leadership and administration of Darul Furqan Hifz and Thajveed Academy in Karinganad, Koppam, Palakkad.","path":"/management","keywords":["Darul Furqan management","Islamic academy Koppam leadership"]});
+
 import {PageHero,PageLayout} from "../components/site";
 const roles=[["Hafiz Hishamul Burhan Azhari","Chairman & Founder"],["Hafiz Muhammed Amjad","Director / Academic Director & Co-founder"],["Hafiz Jamsheer Musliyar","Manager"]];
 export default function Management(){return <PageLayout><PageHero eyebrow="ACADEMY LEADERSHIP" title="A shared commitment to Quranic education." subtitle="The people entrusted with guiding the academy's direction and administration."/><section className="page-section"><div className="container content-narrow"><div className="info-grid">{roles.map(([name,role])=><article className="management-card" key={name}><div className="programme-arabic" lang="ar">۞</div><h2>{name}</h2><p>{role}</p></article>)}</div><p className="notice">Leadership information is presented from the details supplied by the academy and should be reviewed by the Director before public launch.</p></div></section></PageLayout>}

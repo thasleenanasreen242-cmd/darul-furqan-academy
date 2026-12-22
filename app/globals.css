@@ -340,3 +340,16 @@
  .quran-one-page-text .quran-ayah{width:150%;transform:scaleX(.66)}
  .quran-one-page-text .quran-ayah-number{font-size:4.5px}
 }
+
+
+/* One ayah per page: Al-Fatiha turns through seven individual pages */
+.quran-one-page-text{position:absolute}
+.quran-single-ayah{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0}
+.quran-single-ayah .quran-ayah{display:block;width:150%;white-space:nowrap;text-align:center;font-size:6.2px;line-height:1.4;transform:scaleX(.66);transform-origin:center;color:#174a38}
+.quran-single-ayah .quran-ayah-number{font-size:5.5px;color:#a17a3d}
+.quran-page-count{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:5px Arial,sans-serif;letter-spacing:1px;color:#a17a3d}
+@media(max-width:700px){
+ .quran-single-ayah .quran-ayah{font-size:5.2px;width:155%;transform:scaleX(.64)}
+ .quran-single-ayah .quran-ayah-number{font-size:4.5px}
+ .quran-page-count{font-size:4.5px}
+}

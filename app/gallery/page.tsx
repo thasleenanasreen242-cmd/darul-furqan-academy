@@ -1,2 +1,6 @@
+import { createPageMetadata } from "../../lib/seo";
+
+export const metadata = createPageMetadata({"title":"Academy Gallery","description":"Explore moments from Quran learning, Hifz, Tajweed activities and academy life at Darul Furqan Hifz and Thajveed Academy, Koppam.","path":"/gallery","keywords":["Darul Furqan gallery","Quran academy activities Koppam","Hifz academy photos"]});
+
 import {PageHero,PageLayout} from "../components/site";
 export default function Gallery(){return <PageLayout><PageHero eyebrow="MOMENTS AT DARUL FURQAN" title="A glimpse into our academy." subtitle="A place for learning, recitation, growth and shared memories."/><section className="page-section"><div className="container"><div className="gallery-placeholder"><div className="gallery-ornament" lang="ar">القرآن نور القلوب</div><h2>Academy gallery</h2><p>Photographs and videos from classes, activities and academy events will appear here after they are provided and approved for publication.</p></div><div className="info-grid gallery-types"><article><h3>Quran learning</h3><p>Hifz and Tajweed learning moments.</p></article><article><h3>Competitions</h3><p>Hifz, Tajweed and Qirath activities.</p></article><article><h3>Academy life</h3><p>Events, gatherings and student experiences.</p></article></div></div></section></PageLayout>}

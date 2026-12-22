@@ -353,3 +353,55 @@
  .quran-single-ayah .quran-ayah-number{font-size:4.5px}
  .quran-page-count{font-size:4.5px}
 }
+
+
+/* Keep the same emerald-and-gold Arabic-inspired identity across every inner page */
+.page-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 18%,#17634e55 0%,transparent 42%),
+    radial-gradient(ellipse at 88% 82%,#0b604633 0%,transparent 44%),
+    linear-gradient(115deg,#03271f 0%,#074535 55%,#082e25 100%);
+  color:#f3eee1;
+}
+.page-section:nth-of-type(even){
+  background:
+    radial-gradient(ellipse at 82% 15%,#17634e55 0%,transparent 42%),
+    radial-gradient(ellipse at 15% 85%,#0b604633 0%,transparent 44%),
+    linear-gradient(115deg,#03271f 0%,#074535 55%,#082e25 100%);
+}
+.page-section:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:.10;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg width='130' height='130' viewBox='0 0 130 130' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d5b56f' stroke-width='1'%3E%3Cpath d='M65 0 130 65 65 130 0 65Z M65 17 113 65 65 113 17 65Z M0 0 130 130 M130 0 0 130 M65 0V130 M0 65H130'/%3E%3C/g%3E%3C/svg%3E");
+}
+.page-section h2{color:#f5edda}
+.page-section h2 em{color:#dfbd75}
+.page-section h3{color:#e5c77f}
+.page-section p,.page-section li{color:#d0ddd4}
+.page-section .muted-note{color:#c0d0c5}
+.page-section .notice{background:#0a4a38;border-color:#c9a45c66;color:#f0e5c9}
+.page-section .info-grid>article,
+.page-section .form-card,
+.page-section .contact-detail-card{
+  background:linear-gradient(145deg,#fffdf8,#f1eadb);
+  color:#17251f;
+  border-color:#c9a45c88;
+}
+.page-section .info-grid>article p,
+.page-section .form-card p,
+.page-section .contact-detail-card p{color:#68766e}
+.page-section .info-grid>article h2,
+.page-section .info-grid>article h3,
+.page-section .form-card h2,
+.page-section .contact-detail-card h2,
+.page-section .contact-detail-card h3{color:#073f32}
+.page-section .styled-list li{color:#d0ddd4}
+.page-section .map-heading h2{color:#f5edda}
+.page-section .map-heading p{color:#d0ddd4}

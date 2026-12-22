@@ -1,19 +1,91 @@
 import type { Metadata } from "next";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
 import "./globals.css";
 
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export const metadata: Metadata = {
-  title: "Darul Furqan | Hifz & Tajweed Academy",
-  description: "A dedicated Quranic learning journey where Hifz begins with the beauty and precision of Tajweed, alongside regular school education.",
-  applicationName: "Darul Furqan Hifz and Thajveed Academy",
-  keywords: ["Darul Furqan", "Hifz", "Tajweed", "Quran Academy", "Kerala"],
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+  title: {
+    default: "Darul Furqan Hifz & Thajveed Academy | Koppam, Kerala",
+    template: "%s | Darul Furqan Academy",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: "education",
+  keywords: [
+    "Darul Furqan",
+    "Hifz academy in Koppam",
+    "Quran academy in Palakkad",
+    "Tajweed classes in Kerala",
+    "Hifzul Quran",
+    "Quran memorisation",
+    "Kerala State Syllabus",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: SITE_NAME,
+    title: "Darul Furqan Hifz & Thajveed Academy | Koppam, Kerala",
+    description: SITE_DESCRIPTION,
+    ...(SITE_URL ? { url: SITE_URL } : {}),
+  },
+  twitter: {
+    card: "summary",
+    title: "Darul Furqan Hifz & Thajveed Academy",
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+const academyStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: SITE_NAME,
+  alternateName: "Darul Furqan Academy",
+  description: SITE_DESCRIPTION,
+  foundingDate: "2026",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Koppam",
+    addressRegion: "Kerala",
+    addressCountry: "IN",
+  },
+  telephone: ["+91 99468 78029", "+91 73060 16691"],
+  areaServed: ["Karinganad", "Koppam", "Palakkad", "Kerala"],
+  knowsAbout: ["Hifzul Quran", "Quran memorisation", "Tajweed", "Makharij", "Kerala State Syllabus"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Academy programmes",
+    itemListElement: [
+      { "@type": "Course", name: "Hifzul Quran" },
+      { "@type": "Course", name: "Quran Tajweed" },
+      { "@type": "EducationalOccupationalProgram", name: "School education alongside Hifz" },
+    ],
+  },
+  ...(SITE_URL ? { url: SITE_URL } : {}),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(academyStructuredData).replace(/</g, "\\u003c") }}
+        />
+      </body>
     </html>
   );
 }

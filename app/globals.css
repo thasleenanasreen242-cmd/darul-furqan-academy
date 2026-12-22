@@ -325,3 +325,18 @@
 .quran-ayah{display:block;width:100%;text-align:center}
 .quran-ayah-number{color:#a17a3d;font-size:6px;white-space:nowrap}
 @media(max-width:700px){.quran-page-surah-title{font-size:8px}.quran-page-basmala{font-size:7px}.quran-surah{font-size:6px;line-height:1.25}.quran-ayah-number{font-size:5px}}
+
+
+/* One complete Surah page: seven clear ayah lines on the right page */
+.quran-page-title-only{justify-content:center;gap:8px;padding:8px 5px}
+.quran-page-title-only .quran-page-ornament{font:16px Amiri,serif;color:#a17a3d}
+.quran-one-page-text{padding:7px 4px 5px;overflow:hidden}
+.quran-one-page-text .quran-surah{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:100%;height:100%;font-size:6.2px;line-height:1.55}
+.quran-one-page-text .quran-ayah{display:block;width:138%;white-space:nowrap;text-align:center;transform:scaleX(.72);transform-origin:center;color:#174a38}
+.quran-one-page-text .quran-ayah-number{font-size:5.5px;color:#a17a3d}
+@media(max-width:700px){
+ .quran-page-title-only{gap:5px}
+ .quran-one-page-text .quran-surah{font-size:5.2px;line-height:1.45;gap:2px}
+ .quran-one-page-text .quran-ayah{width:150%;transform:scaleX(.66)}
+ .quran-one-page-text .quran-ayah-number{font-size:4.5px}
+}

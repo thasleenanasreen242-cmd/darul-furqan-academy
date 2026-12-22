@@ -165,3 +165,42 @@
 .map-frame iframe{display:block;width:100%;height:100%;border:0}
 .map-note{font-size:10px!important;color:#7b8179!important;margin:12px 0 0;position:relative}
 @media(max-width:650px){.map-heading{align-items:flex-start;flex-direction:column}.map-frame{height:220px}.map-directions{width:100%}}
+
+
+/* Compact map panel — clean, rounded SensCore-inspired treatment */
+.academy-map-section{
+  max-width:900px;
+  width:100%;
+  margin:18px auto 0;
+  padding:clamp(20px,3vw,30px);
+  background:#f8fbff;
+  border:1px solid #dce7f2;
+  border-radius:16px;
+  box-shadow:0 12px 34px rgba(8,72,136,.08);
+}
+.academy-map-section:before{inset:6px;border:1px solid rgba(8,72,136,.07);border-radius:11px}
+.map-heading{align-items:center;margin-bottom:16px}
+.map-heading .eyebrow{color:#084888}
+.map-heading .eyebrow span{background:#084888}
+.map-heading h2{color:#123b62;font-size:clamp(25px,2.8vw,32px);margin:9px 0 4px}
+.map-heading p{color:#64778b}
+.map-directions{background:#084888;color:#fff;border:1px solid #084888;border-radius:7px;padding:11px 15px;transition:background .2s,transform .2s}
+.map-directions:hover{background:#063967;transform:translateY(-1px)}
+.map-frame{
+  width:min(100%,680px);
+  height:190px;
+  margin:0 auto;
+  padding:5px;
+  border:1px solid #d6e2ef;
+  border-radius:11px;
+  background:#fff;
+  box-shadow:0 5px 18px rgba(8,72,136,.07);
+}
+.map-frame iframe{border-radius:7px}
+.map-note{max-width:680px;margin:10px auto 0;color:#718196!important}
+@media(max-width:650px){
+  .academy-map-section{padding:19px 15px;border-radius:13px}
+  .map-heading{gap:13px}
+  .map-frame{height:165px}
+  .map-directions{width:auto}
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import BackButton from "./BackButton";
 
 const links = [
   ["/", "Home"], ["/about", "About Us"], ["/programmes", "Programmes"],
@@ -22,7 +23,7 @@ export function PageHero({eyebrow,title,subtitle}:{eyebrow:string;title:string;s
 }
 
 export function PageLayout({children}:{children:React.ReactNode}) {
- return <><SiteHeader/><main>{children}</main><SiteFooter/></>;
+ return <><SiteHeader/><BackButton/><main>{children}</main><SiteFooter/></>;
 }
 
 export function AdmissionEnquiryForm() {

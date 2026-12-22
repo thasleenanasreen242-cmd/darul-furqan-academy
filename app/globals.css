@@ -81,3 +81,29 @@
  .hero h1{font-size:40px}
  .navcta{letter-spacing:.06em}
 }
+
+/* Emerald Islamic geometric texture system */
+.hero,.admission,.footer,.featured-card,.mihrab-frame,.introvisual,.brandmark{
+  background-image:
+    radial-gradient(ellipse at 50% 0%,rgba(207,178,112,.10),transparent 58%),
+    repeating-conic-gradient(from 0deg at 50% 50%,rgba(218,190,126,.055) 0deg 1deg,transparent 1deg 15deg);
+  background-blend-mode:screen,normal;
+}
+.hero:before,.admission:before{
+  opacity:.19;
+  background-size:130px 130px,auto;
+}
+.footer{
+  background-image:
+    radial-gradient(ellipse at 82% 12%,rgba(27,103,77,.34),transparent 42%),
+    repeating-conic-gradient(from 0deg at 50% 50%,rgba(218,190,126,.045) 0deg 1deg,transparent 1deg 15deg);
+}
+.featured-card,.mihrab-frame,.introvisual{
+  background-blend-mode:screen,soft-light;
+}
+.brandmark{
+  background-image:
+    radial-gradient(circle at 50% 35%,#125541,#03271f 76%),
+    repeating-conic-gradient(from 0deg at 50% 50%,rgba(218,190,126,.11) 0deg 1deg,transparent 1deg 30deg);
+  background-blend-mode:normal,screen;
+}

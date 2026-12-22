@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import AcademyScene from "./components/3d/AcademyScene";
 
 export const metadata: Metadata = {
   title: "Darul Furqan | Hifz & Tajweed Academy",
@@ -12,10 +11,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        <AcademyScene />
-        <div className="site-content">{children}</div>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

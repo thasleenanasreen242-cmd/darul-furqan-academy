@@ -314,3 +314,14 @@
 .quran-book-button:hover .quran-cover{filter:brightness(1.12)}
 @media(max-width:700px){.quran-book{height:96px;bottom:38px}.quran-cover-title{font-size:12px}.quran-cover-emblem{width:23px;height:23px;font-size:16px}.quran-bismillah{font-size:10px}.quran-hint{font-size:6px;bottom:-9px;letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){.quran-opening{animation:none!important}.quran-page-turn{animation:none!important;transform:rotateY(-168deg)}}
+
+
+/* Full Arabic text of Surah Al-Fatiha on the open Quran pages */
+.quran-pages-left{justify-content:flex-start;gap:5px;padding-top:9px}
+.quran-page-surah-title{font: bold 10px Amiri,serif;color:#9b7638;border-bottom:1px solid #c6a66c;padding-bottom:3px;width:90%;text-align:center}
+.quran-page-basmala{font:9px Amiri,serif;color:#15513c;text-align:center;line-height:1.5;white-space:nowrap}
+.quran-pages-right{padding:6px 5px 4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.quran-surah{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;gap:1px;color:#174a38;font-family:Amiri,serif;font-size:7.2px;line-height:1.35;text-align:center}
+.quran-ayah{display:block;width:100%;text-align:center}
+.quran-ayah-number{color:#a17a3d;font-size:6px;white-space:nowrap}
+@media(max-width:700px){.quran-page-surah-title{font-size:8px}.quran-page-basmala{font-size:7px}.quran-surah{font-size:6px;line-height:1.25}.quran-ayah-number{font-size:5px}}

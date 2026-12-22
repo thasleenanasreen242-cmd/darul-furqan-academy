@@ -29,6 +29,12 @@ export const SITE_URL = resolveSiteUrl();
 const coreKeywords = [
   "Darul Furqan Hifz and Thajveed Academy",
   "Hifz academy in Koppam",
+  "Quran academy near Karinganad",
+  "Hifz and Tajweed academy Palakkad district",
+  "boys Quran memorisation academy Koppam",
+  "Islamic education Koppam Kerala",
+  "Quran Hifz admission Palakkad",
+  "Tajweed learning Karinganad",
   "Quran academy in Palakkad",
   "Tajweed academy in Kerala",
   "Quran memorisation for boys",

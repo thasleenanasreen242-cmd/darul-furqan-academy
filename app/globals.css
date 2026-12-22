@@ -626,3 +626,16 @@
 .academy-map-section .map-frame iframe{
   filter:grayscale(1) sepia(.18) saturate(.55) contrast(.94);
 }
+
+
+/* Smaller, neatly contained location map */
+.academy-map-section .map-frame{
+  width:min(100%,440px);
+  height:135px;
+}
+@media(max-width:650px){
+  .academy-map-section .map-frame{
+    width:min(100%,360px);
+    height:115px;
+  }
+}

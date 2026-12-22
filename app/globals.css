@@ -511,3 +511,48 @@
 .page-section .styled-list li{color:#d0ddd4}
 .page-section .map-heading h2{color:#f5edda}
 .page-section .map-heading p{color:#d0ddd4}
+
+
+/* Compact Quran illustration, with more prominent Arabic ayah lettering */
+.quran-opening{width:min(96%,490px);height:245px}
+.quran-book{width:92%;height:148px;bottom:43px}
+.quran-pages,.quran-page-turn{height:130px;top:5px}
+.quran-pages{padding:13px 9px 10px}
+.quran-one-page-text{padding:10px 7px 14px}
+.quran-single-ayah .quran-ayah{
+  width:160%;
+  font-size:14px;
+  line-height:1.7;
+  transform:scaleX(.62);
+  font-weight:700;
+}
+.quran-single-ayah .quran-ayah-number{font-size:11px}
+.quran-page-title-only{gap:11px}
+.quran-page-title-only .quran-page-ornament{font-size:21px}
+.quran-page-surah-title{font-size:15px}
+.quran-page-count{font-size:7px;bottom:6px}
+@media(max-width:900px){
+  .quran-opening{width:min(94%,450px);height:220px}
+  .quran-book{height:132px;bottom:40px}
+  .quran-pages,.quran-page-turn{height:116px;top:5px}
+  .quran-single-ayah .quran-ayah{font-size:12px;width:165%;transform:scaleX(.60)}
+  .quran-single-ayah .quran-ayah-number{font-size:10px}
+}
+@media(max-width:700px){
+  .quran-opening{width:min(90vw,390px);height:190px;bottom:-2%}
+  .quran-book{width:94%;height:108px;bottom:36px}
+  .quran-pages,.quran-page-turn{height:94px;top:4px;padding:8px 6px}
+  .quran-one-page-text{padding:8px 5px 12px}
+  .quran-single-ayah .quran-ayah{
+    width:175%;
+    font-size:10px;
+    line-height:1.55;
+    transform:scaleX(.57);
+  }
+  .quran-single-ayah .quran-ayah-number{font-size:8px}
+  .quran-page-title-only{gap:7px}
+  .quran-page-title-only .quran-page-ornament{font-size:15px}
+  .quran-page-surah-title{font-size:10px}
+  .quran-page-subtitle{font-size:6px}
+  .quran-page-count{font-size:5.5px;bottom:4px}
+}

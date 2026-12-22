@@ -858,3 +858,68 @@ button,a{touch-action:manipulation}
   .navlinks.navlinks-open { grid-template-columns: 1fr; }
   .menu-toggle { min-width: 70px; }
 }
+
+
+/* Modern mobile arrow icons — crisp northeast arrow, no text-glyph mismatch */
+@media (max-width: 600px) {
+  .btn .button-arrow,
+  .underlined-link .button-arrow,
+  .map-directions .button-arrow,
+  .footer .button-arrow {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0 !important;
+    line-height: 1;
+    vertical-align: middle;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .btn .button-arrow::before,
+  .underlined-link .button-arrow::before,
+  .map-directions .button-arrow::before,
+  .footer .button-arrow::before {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-top: 1.6px solid currentColor;
+    border-right: 1.6px solid currentColor;
+    transform: translate(-1px,1px);
+  }
+  .btn .button-arrow::after,
+  .underlined-link .button-arrow::after,
+  .map-directions .button-arrow::after,
+  .footer .button-arrow::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 1.5px;
+    background: currentColor;
+    transform: rotate(-45deg);
+  }
+  .btn:active .button-arrow,
+  .underlined-link:active .button-arrow,
+  .map-directions:active .button-arrow,
+  .footer a:active .button-arrow { transform: translate(2px,-2px); }
+  .textlink .text-arrow {
+    font-size: 0 !important;
+    width: 22px;
+    height: 22px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    position: relative;
+  }
+  .textlink .text-arrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+}

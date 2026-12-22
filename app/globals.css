@@ -276,3 +276,15 @@
 .mihrab-small{padding-top:13px;border-top:1px solid #d7b76e55;text-shadow:0 2px 10px #d7b76e44}
 @media(max-width:700px){.hero-art:before{top:0;font-size:34px}.hero-art:after{bottom:5px;font-size:14px}.mihrab-frame{box-shadow:0 0 0 2px #071d17,0 0 0 5px #c9a45c2c,0 0 0 7px #d7b76d55,0 18px 45px #0007}}
 @media(prefers-reduced-motion:reduce){.hero-art:before,.hero-art:after{animation:none}}
+
+
+/* Interactive Quran: turn a page on every click/tap */
+.quran-book-button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;display:block;z-index:2;touch-action:manipulation}
+.quran-book-button:focus-visible{outline:2px solid #e5ca8b;outline-offset:8px;border-radius:12px}
+.quran-book-button .quran-book{pointer-events:none}
+.quran-page-turn{animation:quran-page-open .95s cubic-bezier(.45,.05,.2,1) both}
+.quran-page-turn span{position:relative;z-index:1}
+.quran-hint{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);white-space:nowrap;color:#e2c783;font-size:8px;letter-spacing:.16em;text-shadow:0 2px 8px #0009;opacity:.9;pointer-events:none}
+.quran-book-button:hover .quran-cover{filter:brightness(1.15)}
+.quran-book-button:active{transform:scale(.985)}
+@media(max-width:700px){.quran-hint{font-size:7px;letter-spacing:.1em;bottom:-5px}}

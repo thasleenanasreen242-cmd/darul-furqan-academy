@@ -1,7 +1,7 @@
 const whatsapp = "https://wa.me/919946878029?text=" + encodeURIComponent("Assalamu Alaikum. I would like to know more about Darul Furqan Hifz and Thajveed Academy.");
 
 function Brand() {
-  return <a className="brand" href="#home" aria-label="Darul Furqan home"><span className="brandmark" lang="ar">ف</span><span className="brandname">Darul Furqan<small>Hifz &amp; Thajveed Academy</small></span></a>;
+  return <a className="brand" href="#home" aria-label="Darul Furqan home"><span className="brandmark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M32 10 49 17v15c0 12-7 19-17 24C22 51 15 44 15 32V17L32 10Z" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="M32 20c-6-4-11-3-14-1v18c4-2 9-2 14 2 5-4 10-4 14-2V19c-3-2-8-3-14 1Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="M32 20v19M22 25c3 0 6 1 8 3m12-3c-3 0-6 1-8 3" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/><path d="m32 6 1.5 3.5L37 11l-3.5 1.5L32 16l-1.5-3.5L27 11l3.5-1.5L32 6Z" fill="currentColor"/></svg></span><span className="brandname">Darul Furqan<small>Hifz &amp; Thajveed Academy</small></span></a>;
 }
 
 export default function Home() {

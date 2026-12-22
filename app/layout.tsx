@@ -50,19 +50,39 @@ export const metadata: Metadata = {
 
 const academyStructuredData = {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
+  "@type": ["EducationalOrganization", "School"],
   name: SITE_NAME,
-  alternateName: "Darul Furqan Academy",
+  alternateName: ["Darul Furqan Academy", "Darul Furqan Hifz and Thajveed Academy"],
   description: SITE_DESCRIPTION,
   foundingDate: "2026",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Karinganad",
     addressLocality: "Koppam",
     addressRegion: "Kerala",
     addressCountry: "IN",
   },
   telephone: ["+91 99468 78029", "+91 73060 16691"],
-  areaServed: ["Karinganad", "Koppam", "Palakkad", "Kerala"],
+  areaServed: [
+    { "@type": "Place", name: "Karinganad" },
+    { "@type": "Place", name: "Koppam" },
+    { "@type": "AdministrativeArea", name: "Palakkad district" },
+    { "@type": "AdministrativeArea", name: "Kerala" },
+  ],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: "+91 99468 78029",
+      contactType: "admissions and general enquiries",
+      availableLanguage: ["Malayalam", "English"],
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: "+91 73060 16691",
+      contactType: "admissions and general enquiries",
+      availableLanguage: ["Malayalam", "English"],
+    },
+  ],
   knowsAbout: ["Hifzul Quran", "Quran memorisation", "Tajweed", "Makharij", "Kerala State Syllabus"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",

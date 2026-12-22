@@ -1056,3 +1056,58 @@ button,a{touch-action:manipulation}
   .navinner > .navlinks,
   .navinner > .navlinks.navlinks-open { grid-template-columns: 1fr; }
 }
+
+
+/* Floating back control, inspired by SensCore's compact utility button */
+.academy-back-wrap {
+  position: fixed;
+  top: 92px;
+  left: 24px;
+  z-index: 70;
+  pointer-events: none;
+}
+.academy-back {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid rgba(185,147,78,.48);
+  border-radius: 999px;
+  background: rgba(7,63,50,.94);
+  color: #f7f3e9;
+  box-shadow: 0 8px 26px rgba(0,0,0,.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.academy-back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s ease;
+}
+.academy-back:hover {
+  border-color: #c9a45c;
+  background: #0b5946;
+}
+.academy-back:hover svg { transform: translateX(-3px); }
+.academy-back:focus-visible {
+  outline: 2px solid #c9a45c;
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .academy-back-wrap { top: 78px; left: 14px; }
+  .academy-back { min-height: 36px; padding: 0 12px; font-size: 9px; }
+}

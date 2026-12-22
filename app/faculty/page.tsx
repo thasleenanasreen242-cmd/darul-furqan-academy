@@ -1,3 +1,7 @@
+import { createPageMetadata } from "../../lib/seo";
+
+export const metadata = createPageMetadata({"title":"Faculty & Quran Teachers","description":"Meet the leadership and Quranic educators at Darul Furqan Hifz and Thajveed Academy in Koppam, Palakkad.","path":"/faculty","keywords":["Hifz teachers Koppam","Quran teachers Palakkad","Tajweed educators Kerala"]});
+
 import {PageHero,PageLayout} from "../components/site";
 const people=[["ح","Hafiz Hishamul Burhan Azhari","Chairman & Founder"],["م","Hafiz Muhammed Amjad","Academic Director & Co-founder"],["ي","Qari Hafiz Yusuf Saquafi","Qari & Hafiz · 8 years' Hifz teaching experience"]];
 export default function Faculty(){return <PageLayout><PageHero eyebrow="OUR TEACHERS" title="Guided by knowledge. United by purpose." subtitle="Meet the leadership and Quranic educators supporting the academy's learning mission."/><section className="page-section"><div className="container"><div className="info-grid faculty-grid">{people.map(([letter,name,role])=><article className="person faculty-person" key={name}><div className="avatar">{letter}</div><h2>{name}</h2><p>{role}</p><div className="person-rule">✧</div></article>)}</div><p className="content-narrow muted-note">Additional teacher profiles will be published after their details and photographs are approved by the academy.</p></div></section></PageLayout>}

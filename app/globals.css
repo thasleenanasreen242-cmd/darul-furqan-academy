@@ -257,3 +257,22 @@
 @keyframes quran-page-open{0%{transform:rotateY(0deg);filter:brightness(.9)}35%{filter:brightness(1.08)}100%{transform:rotateY(-168deg);filter:brightness(1)}}
 @media(max-width:700px){.quran-opening{width:min(88%,330px);height:170px;bottom:-2%;transform:translateX(-50%) scale(.9);transform-origin:bottom center}.quran-book{height:92px;bottom:38px}.quran-pages,.quran-page-turn{height:74px;padding:9px 7px}.quran-bismillah{font-size:11px}.quran-pages{gap:5px}.quran-stand{bottom:6px}}
 @media(prefers-reduced-motion:reduce){.quran-opening,.quran-page-turn{animation:none!important}.quran-page-turn{transform:rotateY(-168deg)}}
+
+
+/* Refined Arabic-inspired mihrab arch: layered brass borders, arabesque lattice and carved details */
+.hero-art:before{content:"۞";position:absolute;z-index:5;top:3px;left:50%;transform:translateX(-50%);font:42px Amiri,serif;color:#e4c77d;text-shadow:0 2px 12px #0008,0 0 22px #d2ae5d66;pointer-events:none}
+.hero-art:after{content:"✦  ۞  ✦";position:absolute;z-index:5;bottom:10px;left:50%;transform:translateX(-50%);font:17px Amiri,serif;letter-spacing:9px;color:#d9b96e;text-shadow:0 2px 8px #0009;pointer-events:none;white-space:nowrap}
+.mihrab-frame{border:2px solid #d5b66d;background:linear-gradient(135deg,#d7b76d 0%,#6e5129 8%,#0b4938 17%,#05251d 55%,#0b4938 88%,#d7b76d 100%);box-shadow:0 0 0 2px #071d17,0 0 0 7px #c9a45c2c,0 0 0 9px #d7b76d66,0 24px 70px #0008,inset 0 0 28px #d4b66b25}
+.mihrab-frame:before{inset:7px;border:1px solid #e5ca8b;border-radius:178px 178px 2px 2px;box-shadow:inset 0 0 0 4px #c9a45c16,inset 0 0 0 6px #c9a45c44}
+.mihrab-frame:after{inset:-15px;border:1px solid #d5b66d66;border-radius:205px 205px 8px 8px;box-shadow:0 0 0 4px #c9a45c12,0 0 0 7px #c9a45c0b}
+.mihrab-inner{background:radial-gradient(ellipse at 50% 30%,#1a7155 0%,#0b4938 38%,#06291f 78%,#031c16 100%);border:1px solid #e0c27c;box-shadow:inset 0 0 0 5px #d5b66d18,inset 0 0 0 8px #d5b66d35,inset 0 0 45px #020f0b80}
+.mihrab-inner:before{inset:15px;border:1px solid #d9b96e66;border-radius:160px 160px 0 0;background:repeating-conic-gradient(from 22.5deg at 50% 42%,#e4c77d14 0deg 1deg,transparent 1deg 11.25deg),repeating-linear-gradient(45deg,transparent 0 15px,#d9b96e0b 15px 16px,transparent 16px 30px);mask-image:linear-gradient(#000 0%,#000 48%,transparent 91%)}
+.mihrab-inner:after{content:"";position:absolute;inset:27px 25px 24px;border:1px solid #d7b76e44;border-radius:145px 145px 0 0;box-shadow:inset 0 0 0 5px #d7b76e0b;pointer-events:none}
+.mihrab-star{position:relative;z-index:1;width:42px;height:42px;display:grid;place-items:center;border:1px solid #d8b86d;border-radius:50%;box-shadow:0 0 0 4px #d8b86d18,0 0 18px #d8b86d2e;font-size:23px}
+.mihrab-arabic{position:relative;z-index:1;text-shadow:0 2px 0 #563e20,0 0 22px #dfc27d80;letter-spacing:.02em}
+.mihrab-rule{position:relative;z-index:1;width:112px;height:2px;background:linear-gradient(90deg,transparent,#e0c27c 22%,#e0c27c 78%,transparent);margin:15px}
+.mihrab-label,.mihrab-small{position:relative;z-index:1}
+.mihrab-label{letter-spacing:.22em;text-shadow:0 1px 5px #0008}
+.mihrab-small{padding-top:13px;border-top:1px solid #d7b76e55;text-shadow:0 2px 10px #d7b76e44}
+@media(max-width:700px){.hero-art:before{top:0;font-size:34px}.hero-art:after{bottom:5px;font-size:14px}.mihrab-frame{box-shadow:0 0 0 2px #071d17,0 0 0 5px #c9a45c2c,0 0 0 7px #d7b76d55,0 18px 45px #0007}}
+@media(prefers-reduced-motion:reduce){.hero-art:before,.hero-art:after{animation:none}}

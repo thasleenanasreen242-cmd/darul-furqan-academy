@@ -620,3 +620,9 @@
   .academy-map-section .map-frame{height:145px;width:100%}
   .academy-map-section .map-directions{width:auto}
 }
+
+
+/* Keep Google map tiles subdued and monochrome to complement the academy theme */
+.academy-map-section .map-frame iframe{
+  filter:grayscale(1) sepia(.18) saturate(.55) contrast(.94);
+}

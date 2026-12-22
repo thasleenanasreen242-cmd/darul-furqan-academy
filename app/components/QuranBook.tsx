@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-const pageHeadings = [
+const fatiha = [
   "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
   "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
   "الرَّحْمَٰنِ الرَّحِيمِ",
   "مَالِكِ يَوْمِ الدِّينِ",
   "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
   "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+  "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
 ];
 
 export default function QuranBook() {
@@ -22,16 +23,8 @@ export default function QuranBook() {
     return () => window.clearInterval(timer);
   }, [paused]);
 
-  const heading = pageHeadings[turns % pageHeadings.length];
-
   return (
-    <div
-      className="quran-opening"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
+    <div className="quran-opening" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <div className="quran-glow" />
       <button type="button" className="quran-book-button" onClick={next} aria-label="Turn to the next Quran page" title="Turn the page">
         <span className="quran-book">
@@ -46,19 +39,23 @@ export default function QuranBook() {
             <span className="quran-cover-subtitle">AL QURAN</span>
           </span>
           <span className="quran-pages quran-pages-left">
-            <span className="quran-bismillah" lang="ar" dir="rtl">{pageHeadings[(turns + pageHeadings.length - 1) % pageHeadings.length]}</span>
-            <i/><i/><i/><i/><i/>
+            <span className="quran-page-surah-title" lang="ar" dir="rtl">سُورَةُ الْفَاتِحَةِ</span>
+            <span className="quran-page-basmala" lang="ar" dir="rtl">{fatiha[0]}</span>
+            <i/><i/><i/>
           </span>
           <span className="quran-pages quran-pages-right">
-            <span className="quran-bismillah" lang="ar" dir="rtl">{heading}</span>
-            <i/><i/><i/><i/><i/>
+            <span className="quran-surah" lang="ar" dir="rtl">
+              {fatiha.map((ayah, index) => (
+                <span className="quran-ayah" key={index}>{ayah}<span className="quran-ayah-number"> ۝{index + 1}</span></span>
+              ))}
+            </span>
           </span>
           <span key={turns} className="quran-page-turn"><span lang="ar" dir="rtl">۞</span></span>
           <span className="quran-spine" />
         </span>
       </button>
       <div className="quran-stand"><i/><b/><em/></div>
-      <span className="quran-hint">A LIVING QURAN EXPERIENCE · TAP TO TURN</span>
+      <span className="quran-hint">SŪRAT AL-FĀTIḤAH · A LIVING QURAN EXPERIENCE</span>
     </div>
   );
 }

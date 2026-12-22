@@ -18,3 +18,66 @@
 @media(max-width:900px){.navlinks{display:none}.hero-inner{grid-template-columns:1fr .85fr;gap:20px}.hero h1{font-size:48px}.introgrid{gap:40px}.contactgrid{gap:35px}}
 @media(max-width:700px){.container{width:min(100% - 34px,1160px)}.toplineinner span:last-child{display:none}.navinner{height:70px}.brandname{font-size:16px}.brandmark{width:43px;height:43px}.navcta{padding:12px 13px;font-size:9px}.hero{min-height:auto}.hero-inner{grid-template-columns:1fr;gap:5px;padding:58px 0 75px}.hero-copy{padding-top:10px}.hero h1{font-size:clamp(42px,11vw,58px)}.hero p{font-size:13px}.hero-art{min-height:390px}.mihrab-frame{height:350px;width:285px}.hanging-lantern i{height:45px}.hanging-lantern b{font-size:42px}.hero-bottom{padding:12px 17px;font-size:7px}.hero-bottom span:first-child{font-size:14px}.section{padding:75px 0}.introgrid,.contactgrid{grid-template-columns:1fr;gap:36px}.introvisual{min-height:350px}.introvisual-inner{min-height:322px}.intro-arabic{font-size:60px}.introcopy h2{font-size:38px}.cards,.people{grid-template-columns:1fr}.card{min-height:230px}.admissioninner{align-items:flex-start;flex-direction:column}.admission-action{align-items:flex-start}.admission h2{font-size:39px}.admissionfacts{gap:22px}.footergrid{grid-template-columns:1fr 1fr;gap:25px}.footergrid>div:first-child{grid-column:1/-1}.copyright{flex-direction:column;gap:8px}.footer-dua{font-size:22px}}
 @media(max-width:390px){.navcta{font-size:8px;padding:11px 9px}.brand{gap:8px}.brandname{font-size:14px}.brandname small{font-size:7px}.hero-actions{gap:17px}.footergrid{grid-template-columns:1fr}.footergrid>div:first-child{grid-column:auto}}
+
+
+/* Refined layout pass — consistent alignment, spacing and premium detailing */
+:root{--green:#073f32;--deep:#06271f;--gold:#c9a45c;--ivory:#f7f3e9;--ink:#17251f;--muted:#68766e}
+.container{width:min(1180px,calc(100% - 64px))}
+.navinner{gap:30px}
+.brand{flex-shrink:0}
+.navlinks{gap:clamp(15px,2vw,27px);white-space:nowrap}
+.navcta{flex-shrink:0}
+.hero-inner{grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);gap:clamp(35px,5vw,76px)}
+.hero-copy{max-width:620px}
+.hero h1{max-width:650px}
+.hero p{max-width:500px}
+.hero-art{min-width:0}
+.section{padding:clamp(82px,8vw,112px) 0}
+.introgrid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(48px,7vw,88px)}
+.introvisual{width:100%;max-width:490px;justify-self:center}
+.introcopy{max-width:590px}
+.section-head{margin-bottom:clamp(38px,4vw,55px)}
+.cards,.people{align-items:stretch}
+.card,.person{height:100%}
+.card{display:flex;flex-direction:column}
+.cardbottom{margin-top:auto;padding-top:18px}
+.person{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.person-rule{margin-top:auto;padding-top:18px}
+.admissioninner{gap:clamp(40px,7vw,90px)}
+.admissioninner>div:first-child{max-width:760px}
+.admission-action{flex:0 0 255px}
+.contactgrid{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(45px,7vw,90px)}
+.contactgrid>div:first-child{max-width:550px}
+.contactbox{width:100%;max-width:520px;justify-self:end}
+.footergrid{grid-template-columns:minmax(0,1.4fr) minmax(150px,.7fr) minmax(190px,.9fr);gap:clamp(30px,5vw,70px)}
+@media(max-width:900px){
+ .container{width:min(100% - 42px,1180px)}
+ .navinner{gap:16px}
+ .navlinks{gap:14px}
+ .hero-inner{grid-template-columns:minmax(0,1fr) minmax(280px,.82fr);gap:25px}
+ .hero h1{font-size:clamp(42px,5.2vw,54px)}
+ .introgrid{gap:35px}
+}
+@media(max-width:700px){
+ .container{width:calc(100% - 36px)}
+ .navinner{gap:10px}
+ .hero-inner{grid-template-columns:1fr;gap:0}
+ .hero-copy{max-width:100%}
+ .hero-art{width:100%;min-width:0}
+ .introgrid,.contactgrid{grid-template-columns:minmax(0,1fr);gap:34px}
+ .introvisual{max-width:100%}
+ .introcopy{max-width:100%}
+ .cards,.people{grid-template-columns:minmax(0,1fr);gap:16px}
+ .card{min-height:0;padding:28px}
+ .cardbottom{margin-top:24px}
+ .person{min-height:220px}
+ .admission-action{flex:auto;width:100%}
+ .contactbox{max-width:none;justify-self:stretch}
+ .footergrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:390px){
+ .container{width:calc(100% - 30px)}
+ .hero-kicker{font-size:8px;letter-spacing:.14em}
+ .hero h1{font-size:40px}
+ .navcta{letter-spacing:.06em}
+}

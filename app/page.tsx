@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import QuranBook from "./components/QuranBook";
 import { SiteHeader } from "./components/site";
 
+export const metadata = createPageMetadata({"title":"Hifz & Tajweed Academy in Koppam, Palakkad","description":"Explore Darul Furqan Hifz and Thajveed Academy in Karinganad, Koppam. Five-year boys' Hifz programme with Tajweed and Kerala State Syllabus education.","path":"/","keywords":["Hifz admission Koppam","Quran memorisation Palakkad","Islamic academy Kerala"]});
+
+
 export const metadata: Metadata = createPageMetadata({"title":"Hifz & Tajweed Academy in Koppam, Palakkad","description":"Explore Darul Furqan Hifz and Thajveed Academy in Karinganad, Koppam. Five-year boys' Hifz programme with Tajweed and Kerala State Syllabus education.","path":"/","keywords":["Hifz admission Koppam","Quran memorisation Palakkad","Islamic academy Kerala"]});
 
 const whatsapp = "https://wa.me/919946878029?text=" + encodeURIComponent("Assalamu Alaikum. I would like to know more about Darul Furqan Hifz and Thajveed Academy.");

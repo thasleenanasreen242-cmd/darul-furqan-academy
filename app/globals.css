@@ -1111,3 +1111,68 @@ button,a{touch-action:manipulation}
   .academy-back-wrap { top: 78px; left: 14px; }
   .academy-back { min-height: 36px; padding: 0 12px; font-size: 9px; }
 }
+
+
+/* Unified homepage-inspired emerald geometric identity across every inner page */
+.academy-inner-page{
+  min-height:60vh;
+  background:#06271f;
+}
+.academy-inner-page .page-hero,
+.academy-inner-page .page-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 70% 38%,rgba(23,99,78,.42) 0%,transparent 46%),
+    linear-gradient(115deg,#03271f 0%,#074535 55%,#082e25 100%) !important;
+  color:#f5edda;
+}
+.academy-inner-page .page-hero::before,
+.academy-inner-page .page-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:.13;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg width='130' height='130' viewBox='0 0 130 130' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d5b56f' stroke-width='1'%3E%3Cpath d='M65 0 130 65 65 130 0 65Z M65 17 113 65 65 113 17 65Z M0 0 130 130 M130 0 0 130 M65 0V130 M0 65H130'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:130px 130px;
+}
+.academy-inner-page .page-hero::after,
+.academy-inner-page .page-section::after{
+  content:"";
+  position:absolute;
+  inset:13px;
+  z-index:-1;
+  border:1px solid rgba(201,164,92,.14);
+  pointer-events:none;
+}
+.academy-inner-page .page-hero .container,
+.academy-inner-page .page-section .container{
+  position:relative;
+  z-index:1;
+}
+.academy-inner-page .page-hero h1,
+.academy-inner-page .page-section h2,
+.academy-inner-page .page-section h3{color:#f5edda}
+.academy-inner-page .page-section h2 em{color:#dfbd75}
+.academy-inner-page .page-hero p,
+.academy-inner-page .page-section p,
+.academy-inner-page .page-section li{color:#d0ddd4}
+.academy-inner-page .page-section .eyebrow{color:#e0c17e}
+.academy-inner-page .page-section .info-grid>article,
+.academy-inner-page .page-section .form-card,
+.academy-inner-page .page-section .contact-detail-card{
+  background:linear-gradient(145deg,#fffdf8,#f1eadb);
+  border:1px solid rgba(201,164,92,.68);
+  box-shadow:0 16px 38px rgba(0,0,0,.16);
+}
+.academy-inner-page .page-section .info-grid>article h2,
+.academy-inner-page .page-section .info-grid>article h3,
+.academy-inner-page .page-section .form-card h2,
+.academy-inner-page .page-section .contact-detail-card h2,
+.academy-inner-page .page-section .contact-detail-card h3{color:#073f32}
+.academy-inner-page .page-section .info-grid>article p,
+.academy-inner-page .page-section .form-card p,
+.academy-inner-page .page-section .contact-detail-card p{color:#68766e}

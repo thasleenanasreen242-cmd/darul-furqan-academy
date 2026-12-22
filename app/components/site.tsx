@@ -23,7 +23,7 @@ export function PageHero({eyebrow,title,subtitle}:{eyebrow:string;title:string;s
 }
 
 export function PageLayout({children}:{children:React.ReactNode}) {
- return <><SiteHeader/><BackButton/><main>{children}</main><SiteFooter/></>;
+ return <><SiteHeader/><BackButton/><main className="academy-inner-page">{children}</main><SiteFooter/></>;
 }
 
 export function AdmissionEnquiryForm() {

@@ -38,14 +38,16 @@ export default function QuranBook() {
             <span className="quran-cover-title" lang="ar" dir="rtl">الْقُرْآنُ الْكَرِيمُ</span>
             <span className="quran-cover-subtitle">AL QURAN</span>
           </span>
-          <span className="quran-pages quran-pages-left">
+          <span className="quran-pages quran-pages-left quran-page-title-only">
+            <span className="quran-page-ornament" lang="ar" dir="rtl">۞</span>
             <span className="quran-page-surah-title" lang="ar" dir="rtl">سُورَةُ الْفَاتِحَةِ</span>
-            <span className="quran-page-ornament" lang="ar" dir="rtl">۞</span><span className="quran-page-subtitle">AL-FĀTIḤAH</span>
+            <span className="quran-page-subtitle">AL-FĀTIḤAH</span>
+            <span className="quran-page-ornament" lang="ar" dir="rtl">۞</span>
           </span>
-          <span className="quran-pages quran-pages-right">
+          <span className="quran-pages quran-pages-right quran-one-page-text">
             <span className="quran-surah" lang="ar" dir="rtl">
               {fatiha.map((ayah, index) => (
-                <span className="quran-ayah" key={index}>{ayah}<span className="quran-ayah-number"> ۝{index + 1}</span></span>
+                <span className="quran-ayah" key={index}>{ayah}<span className="quran-ayah-number"> ۝{index + 1} </span></span>
               ))}
             </span>
           </span>

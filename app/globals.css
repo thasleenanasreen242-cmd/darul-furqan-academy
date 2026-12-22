@@ -237,3 +237,10 @@
 .site-content{position:relative;z-index:1}
 @media(max-width:700px){.academy-3d-scene canvas{opacity:.22}}
 @media(prefers-reduced-motion:reduce){.academy-3d-scene{display:none}}
+
+
+/* Keep the 3D architecture perceptible over every page without hiding content */
+.academy-3d-scene{z-index:2;mix-blend-mode:screen;opacity:.28}
+.academy-3d-scene canvas{opacity:1}
+.academy-3d-vignette{opacity:.45}
+@media(max-width:700px){.academy-3d-scene{opacity:.17}.academy-3d-scene canvas{opacity:1}}

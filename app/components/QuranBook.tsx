@@ -40,8 +40,7 @@ export default function QuranBook() {
           </span>
           <span className="quran-pages quran-pages-left">
             <span className="quran-page-surah-title" lang="ar" dir="rtl">سُورَةُ الْفَاتِحَةِ</span>
-            <span className="quran-page-basmala" lang="ar" dir="rtl">{fatiha[0]}</span>
-            <i/><i/><i/>
+            <span className="quran-page-ornament" lang="ar" dir="rtl">۞</span><span className="quran-page-subtitle">AL-FĀTIḤAH</span>
           </span>
           <span className="quran-pages quran-pages-right">
             <span className="quran-surah" lang="ar" dir="rtl">

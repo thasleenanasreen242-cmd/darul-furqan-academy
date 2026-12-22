@@ -1,6 +1,6 @@
 import { createPageMetadata } from "../../lib/seo";
 
-export const metadata = createPageMetadata({title:"Contact Darul Furqan Academy, Koppam",description:"Contact Darul Furqan Hifz and Thajveed Academy in Karinganad, Koppam, Palakkad for admissions, programme enquiries and academy visits.",path:"/contact",keywords:["Darul Furqan phone number","Quran academy contact Koppam","Hifz academy Karinganad"]});
+export const metadata = createPageMetadata({"title":"Contact Darul Furqan Academy, Koppam","description":"Contact Darul Furqan Hifz and Thajveed Academy in Karinganad, Koppam, Palakkad for admissions, programme enquiries and academy visits.","path":"/contact","keywords":["Darul Furqan phone number","Quran academy contact Koppam","Hifz academy Karinganad"]});
 
 import { createPageMetadata } from "../../lib/seo";
 

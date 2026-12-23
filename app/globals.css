@@ -1423,3 +1423,87 @@ button,a{touch-action:manipulation}
 @media (prefers-reduced-motion: reduce) {
   .page-transition-shell { animation: none !important; }
 }
+
+
+/* Reference-inspired emerald entrance arch and softly animated lanterns */
+.hero-premium-opening .hero-opening-art {
+  isolation: isolate;
+}
+.hero-premium-opening .hero-opening-arch {
+  width: min(390px, 88%);
+  height: 458px;
+  padding: 15px;
+  border: 2px solid #c9a45c;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 94% 23%, 94% 100%, 6% 100%, 6% 23%);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 27%, rgba(220,187,112,.14) 0deg 1deg, transparent 1deg 8deg),
+    linear-gradient(145deg, #174c39, #031f18 72%);
+  box-shadow: 0 0 0 7px rgba(201,164,92,.14), 0 24px 80px rgba(0,0,0,.42);
+}
+.hero-premium-opening .hero-opening-arch::before {
+  inset: 8px;
+  border: 1px solid rgba(226,195,126,.72);
+  border-radius: 0;
+  clip-path: polygon(50% 0, 94% 23%, 94% 100%, 6% 100%, 6% 23%);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 28%, rgba(218,184,108,.18) 0deg 1deg, transparent 1deg 7deg);
+  mask-image: none;
+  box-shadow: inset 0 0 35px rgba(201,164,92,.12);
+}
+.hero-premium-opening .mihrab-inner {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 94% 23%, 94% 100%, 6% 100%, 6% 23%);
+  background:
+    radial-gradient(ellipse at 50% 78%, rgba(202,158,91,.22), transparent 43%),
+    linear-gradient(180deg, #082b22 0%, #0b503c 55%, #06271f 100%);
+}
+.hero-premium-opening .mihrab-inner::after {
+  content: "";
+  position: absolute;
+  inset: 22% 10% 0;
+  opacity: .24;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, #071c17 0 17%, transparent 17%),
+    radial-gradient(ellipse at 50% 78%, #d7b77a 0 1px, transparent 2px),
+    linear-gradient(90deg, transparent 0 14%, #071c17 14% 17%, transparent 17% 83%, #071c17 83% 86%, transparent 86%);
+}
+.hero-premium-opening .hanging-lantern {
+  transform-origin: 50% 0;
+  animation: dfLanternSway 4.8s ease-in-out infinite;
+}
+.hero-premium-opening .hanging-lantern b {
+  color: #f0cb78;
+  text-shadow: 0 0 8px rgba(255,205,112,.72), 0 0 25px rgba(255,183,75,.5);
+  animation: dfLanternGlow 2.8s ease-in-out infinite alternate;
+}
+.hero-premium-opening .lantern-left { left: 7%; top: -22px; animation-delay: -.7s; }
+.hero-premium-opening .lantern-right { right: 5%; top: 5px; animation-delay: -2.1s; }
+.hero-premium-opening .lantern-center { left: 48%; top: -38px; transform: scale(.9); animation-delay: -1.4s; }
+.hero-premium-opening .lantern-mid-left { left: 23%; top: 72px; transform: scale(.66); animation-delay: -3.2s; }
+.hero-premium-opening .lantern-mid-right { right: 21%; top: 84px; transform: scale(.62); animation-delay: -2.6s; }
+@keyframes dfLanternSway {
+  0%, 100% { rotate: -3deg; }
+  50% { rotate: 3deg; }
+}
+@keyframes dfLanternGlow {
+  from { filter: brightness(.88); }
+  to { filter: brightness(1.24); }
+}
+@media (max-width: 800px) {
+  .hero-premium-opening .hero-opening-arch {
+    width: min(72vw, 285px);
+    height: 300px;
+    padding: 10px;
+  }
+  .hero-premium-opening .lantern-left { left: 5%; top: -16px; }
+  .hero-premium-opening .lantern-right { right: 4%; top: 4px; }
+  .hero-premium-opening .lantern-center { top: -24px; }
+  .hero-premium-opening .lantern-mid-left { top: 55px; left: 18%; }
+  .hero-premium-opening .lantern-mid-right { top: 60px; right: 17%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-premium-opening .hanging-lantern,
+  .hero-premium-opening .hanging-lantern b { animation: none !important; }
+}

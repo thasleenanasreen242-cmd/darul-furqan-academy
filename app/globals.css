@@ -1613,3 +1613,28 @@ button,a{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce) {
   .hero-reference-art .reference-image-wrap {animation:none!important}
 }
+
+
+/* Use the approved emerald light artwork as the full hero background,
+   while restoring the earlier standalone mihrab arch in the foreground. */
+.hero.hero-premium-opening {
+  background-image:
+    linear-gradient(90deg, rgba(2,31,24,.78) 0%, rgba(2,31,24,.60) 48%, rgba(2,31,24,.50) 100%),
+    url('/images/darul-furqan-arch-reference.webp');
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+}
+.hero-premium-opening .hero-opening-art {
+  position: relative;
+  min-height: 560px;
+  isolation: isolate;
+}
+.hero-premium-opening .hero-opening-arch {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 800px) {
+  .hero.hero-premium-opening { background-position: center 38%; }
+  .hero-premium-opening .hero-opening-art { min-height: 470px; }
+}

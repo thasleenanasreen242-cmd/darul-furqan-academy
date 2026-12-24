@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import BackButton from "./BackButton";
 
 const links = [
@@ -11,7 +12,8 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  return <><div className="topline"><div className="container toplineinner"><span>KARINGANAD · KOPPAM · KERALA, INDIA</span><span className="toplinearabic" lang="ar" dir="rtl">أَهْلًا وَسَهْلًا</span><span>A JOURNEY WITH THE HOLY QURAN</span></div></div><header className="nav"><div className="container navinner"><a className="brand" href="/" aria-label="Darul Furqan home"><span className="brandmark brandmark-image" aria-hidden="true"><img src="/images/darul-furqan-brand-logo.webp" alt="" width={240} height={300} decoding="async"/></span><span className="brandname">Darul Furqan<small>Hifz &amp; Thajveed Academy</small></span></a><button className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="academy-main-navigation" onClick={()=>setOpen(!open)}><span aria-hidden="true">{open ? "×" : "☰"}</span><span className="menu-toggle-label">{open ? "CLOSE" : "MENU"}</span></button><nav id="academy-main-navigation" className={open ? "navlinks navlinks-open" : "navlinks"} aria-label="Main navigation">{links.map(([href,label])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}</nav><a className="btn navcta" href="https://wa.me/919946878029" target="_blank" rel="noreferrer">ENQUIRE NOW <span className="button-arrow" aria-hidden="true">↗</span></a></div></header></>;
+  const pathname = usePathname();
+  return <><div className="topline"><div className="container toplineinner"><span>KARINGANAD · KOPPAM · KERALA, INDIA</span><span className="toplinearabic" lang="ar" dir="rtl">أَهْلًا وَسَهْلًا</span><span>A JOURNEY WITH THE HOLY QURAN</span></div></div><header className="nav"><div className="container navinner"><a className="brand" href="/" aria-label="Darul Furqan home"><span className="brandmark brandmark-image" aria-hidden="true"><img src="/images/darul-furqan-brand-logo.webp" alt="" width={240} height={300} decoding="async"/></span><span className="brandname">Darul Furqan<small>Hifz &amp; Thajveed Academy</small></span></a><button className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="academy-main-navigation" onClick={()=>setOpen(!open)}><span aria-hidden="true">{open ? "×" : "☰"}</span><span className="menu-toggle-label">{open ? "CLOSE" : "MENU"}</span></button><nav id="academy-main-navigation" className={open ? "navlinks navlinks-open" : "navlinks"} aria-label="Main navigation">{links.map(([href,label])=><a key={href} href={href} aria-current={pathname===href ? "page" : undefined} onClick={()=>setOpen(false)}>{label}</a>)}</nav><a className="btn navcta" href="https://wa.me/919946878029" target="_blank" rel="noreferrer">ENQUIRE NOW <span className="button-arrow" aria-hidden="true">↗</span></a></div></header></>;
 }
 
 export function SiteFooter() {
@@ -19,11 +21,13 @@ export function SiteFooter() {
 }
 
 export function PageHero({eyebrow,title,subtitle}:{eyebrow:string;title:string;subtitle:string}) {
- return <section className="page-hero"><div className="container"><div className="eyebrow"><span/> {eyebrow}</div><h1>{title}</h1><p>{subtitle}</p><div className="page-hero-arabic" lang="ar" dir="rtl">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div></div></section>;
+ return <section className="page-hero"><div className="container page-hero-layout"><div className="page-hero-copy"><div className="eyebrow"><span/> {eyebrow}</div><h1>{title}</h1><p>{subtitle}</p></div><div className="page-hero-visual"><div className="page-hero-motif" aria-hidden="true"><span/><span/><span/></div><div className="page-hero-plaque"><i aria-hidden="true"/><div className="page-hero-arabic" lang="ar" dir="rtl">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div><i aria-hidden="true"/></div></div></div></section>;
 }
 
-export function PageLayout({children}:{children:React.ReactNode}) {
- return <><SiteHeader/><BackButton/><main className="academy-inner-page">{children}</main><SiteFooter/></>;
+type PageTheme = "about" | "programmes" | "admissions" | "faculty" | "management" | "gallery" | "achievements" | "contact";
+
+export function PageLayout({children, theme}:{children:React.ReactNode;theme:PageTheme}) {
+ return <><SiteHeader/><BackButton/><main className={"academy-inner-page page-"+theme}>{children}</main><SiteFooter/></>;
 }
 
 export function AdmissionEnquiryForm() {

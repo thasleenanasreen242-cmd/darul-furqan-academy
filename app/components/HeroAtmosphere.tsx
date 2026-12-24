@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
+import SanctuaryParticleField from "./SanctuaryParticleField";
 
 /** Tiny, deterministic particles avoid hydration mismatches and a canvas/WebGL loop. */
 const dust = [
@@ -142,6 +143,8 @@ export default function HeroAtmosphere() {
       <div className="sanctuary-atmosphere" ref={root} aria-hidden="true">
         <div className="sanctuary-vignette" />
         <div className="sanctuary-rays" />
+        <div className="sanctuary-luminous-wash" />
+        <SanctuaryParticleField />
         <DustLayer particles={dust} />
       </div>
       <DustLayer particles={foregroundDust} foreground />

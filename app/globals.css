@@ -2550,3 +2550,258 @@ button,a{touch-action:manipulation}
   .glow-card-shell .glow-card::before,
   .glow-card-shell .glow-card::after { transition: none !important; }
 }
+
+/* Darul Furqan's architectural folios: a rounded sanctuary portal and a
+   scholar's hanging seal plaque, instead of a standard web card rectangle. */
+.programmes-section .cards {
+  gap: clamp(19px, 2.25vw, 30px);
+  padding-top: 12px;
+}
+.programmes-section .glow-card.card {
+  --folio-crown: 143px;
+  --card-edge: #be9f62;
+  --card-border-hot: #f0d391;
+  --card-shine: rgba(237, 197, 111, .18);
+  --card-halo: rgba(174, 131, 56, .21);
+  border-radius: 50% 50% 5px 5px / 112px 112px 5px 5px;
+  padding: 27px 27px 27px;
+  min-height: 384px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(64, 137, 93, .56), transparent 76%) top center / 100% var(--folio-crown) no-repeat,
+    linear-gradient(to bottom,
+      #104d39 0, #073a2d calc(var(--folio-crown) - 2px),
+      #bd9b5d calc(var(--folio-crown) - 2px), #d8bb7a var(--folio-crown),
+      #fffcf3 var(--folio-crown), #f5efe3 100%);
+  box-shadow:
+    0 0 0 3px rgba(193, 155, 90, .16),
+    inset 0 2px 0 rgba(253, 231, 176, .34),
+    0 7px 0 -3px #c5b18c,
+    0 12px 27px rgba(49, 60, 38, .12),
+    0 0 31px var(--card-halo);
+}
+.programmes-section .glow-card.card::before {
+  inset: 7px;
+  border: 1px solid rgba(190, 155, 91, .48);
+  border-radius: 50% 50% 3px 3px / 105px 105px 3px 3px;
+  background: radial-gradient(ellipse at var(--card-light-x) var(--card-light-y),
+    var(--card-shine), transparent 61%);
+  opacity: .77;
+}
+.programmes-section .glow-card.card::after {
+  padding: 2px;
+  opacity: .8;
+}
+.programmes-section .glow-card .cardtop {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  height: 106px;
+  flex: 0 0 106px;
+  color: #e8cd91;
+  padding-top: 2px;
+}
+.programmes-section .glow-card .cardtop span {
+  font: 500 11px/1.3 'DM Sans', sans-serif;
+  letter-spacing: .18em;
+  color: #e1c68d;
+}
+.programmes-section .glow-card .cardtop b {
+  width: 59px;
+  height: 59px;
+  border-radius: 50%;
+  font-size: 29px;
+  color: #f4d9a0;
+  background: radial-gradient(circle at 38% 27%, #286c4c, #0a382a 86%);
+  border: 1px solid #e5c589;
+  box-shadow:
+    0 0 0 4px rgba(212, 178, 107, .14),
+    0 0 0 5px rgba(225, 196, 132, .44),
+    0 0 21px rgba(235, 194, 111, .20),
+    inset 0 1px 3px rgba(247, 218, 159, .18);
+}
+.programmes-section .glow-card.card h3 {
+  margin: 24px 0 12px;
+  font-size: clamp(22px, 2.05vw, 27px);
+  font-weight: 600;
+  color: #104936;
+}
+.programmes-section .glow-card.card p {
+  max-width: 290px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #425a47;
+  padding-bottom: 25px;
+}
+.programmes-section .glow-card .cardbottom {
+  margin-top: auto;
+  padding-top: 16px;
+  position: relative;
+  border-color: rgba(164, 121, 43, .36);
+  color: #89662e;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: .075em;
+}
+/* Central portal remains the premium emerald focus. */
+.programmes-section .glow-card.featured-card {
+  --card-shine: rgba(239, 203, 135, .21);
+  --card-halo: rgba(205, 156, 68, .30);
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(65, 145, 91, .59), transparent 61%),
+    linear-gradient(180deg, #215e43 0%, #104431 48%, #072e25 100%);
+  border-color: #c8a363;
+  box-shadow:
+    0 0 0 3px #bda06b45,
+    inset 0 2px 0 rgba(253, 231, 176, .22),
+    0 8px 0 -3px #31543c,
+    0 18px 29px rgba(16,61,36,.23),
+    0 0 35px var(--card-halo);
+}
+.programmes-section .glow-card.featured-card::before { border-color: rgba(217, 189, 118, .62); }
+.programmes-section .glow-card.featured-card .cardtop b {
+  color: #244b34;
+  background: radial-gradient(circle at 30% 25%, #f4dda8, #c99f52 88%);
+  border-color: #f5dcac;
+  box-shadow:
+    0 0 0 4px rgba(224, 189, 120, .12),
+    0 0 0 5px rgba(225, 196, 132, .48),
+    0 0 28px rgba(248, 219, 152, .32),
+    inset 0 1px 2px #fff5d7;
+}
+.programmes-section .glow-card.featured-card h3 { color: #fff1d2; }
+.programmes-section .glow-card.featured-card p { color: #e0eadd; }
+.programmes-section .glow-card.featured-card .cardbottom {
+  color: #e8c88b;
+  border-color: rgba(217, 189, 118, .40);
+}
+.programmes-section .glow-card-shell[data-glow-active="true"] .glow-card.card {
+  border-color: var(--card-border-hot);
+  box-shadow:
+    0 0 0 3px rgba(220, 177, 94, .28),
+    inset 0 2px 0 rgba(253, 231, 176, .34),
+    0 10px 0 -4px #b9a481,
+    0 25px 40px rgba(24,60,37,.18),
+    0 0 40px var(--card-halo);
+}
+.programmes-section .glow-card-shell[data-glow-active="true"] .glow-card.featured-card {
+  box-shadow:
+    0 0 0 3px rgba(231, 191, 116, .32),
+    inset 0 2px 0 rgba(253, 231, 176, .23),
+    0 10px 0 -4px #31543c,
+    0 27px 45px rgba(14,53,31,.28),
+    0 0 43px rgba(217, 174, 89, .34);
+}
+
+/* Scholar seals sit across the border of shaped parchment nameplates. */
+.faculty-section .people { padding-top: 3px; }
+.faculty-section .glow-card-shell { padding-top: 45px; }
+.faculty-section .glow-card.person {
+  --card-edge: rgba(179, 140, 75, .58);
+  --card-shine: rgba(229, 193, 114, .17);
+  --card-halo: rgba(170, 129, 59, .19);
+  border-radius: 5px 5px 50% 50% / 5px 5px 34px 34px;
+  min-height: 208px;
+  padding: 64px 23px 30px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #fffdf6, transparent 74%),
+    linear-gradient(145deg, #faf5e8 0%, #f3e8d6 100%);
+  box-shadow:
+    0 0 0 3px rgba(187, 149, 82, .13),
+    inset 0 2px 0 rgba(255,255,255,.8),
+    0 6px 0 -2px #c1ae8c,
+    0 14px 24px rgba(38,58,35,.12),
+    0 0 22px var(--card-halo);
+}
+.faculty-section .glow-card.person::before {
+  inset: 7px;
+  border: 1px solid rgba(180, 143, 73, .37);
+  border-radius: 3px 3px 50% 50% / 3px 3px 28px 28px;
+  opacity: .72;
+}
+.faculty-section .glow-card.person > .avatar {
+  position: absolute;
+  top: -43px;
+  left: calc(50% - 43px);
+  margin: 0;
+  height: 86px;
+  width: 86px;
+  font-size: 38px;
+  line-height: 1;
+  color: #efd193;
+  background: radial-gradient(circle at 36% 24%, #367b55, #0b4231 61%, #062e25 100%);
+  border: 2px solid #c9a367;
+  box-shadow:
+    0 0 0 4px #f8efd9,
+    0 0 0 5px #bc9554,
+    0 10px 18px rgba(18,65,42,.20),
+    0 0 29px rgba(201,161,83,.25),
+    inset 0 2px 4px rgba(247,216,137,.28);
+  transform: translateZ(23px);
+}
+.faculty-section .glow-card.person h3 {
+  margin-top: 0;
+  color: #114835;
+  font-weight: 600;
+  font-size: clamp(19px, 1.7vw, 23px);
+  line-height: 1.3;
+}
+.faculty-section .glow-card.person p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #4e634e;
+}
+.faculty-section .glow-card .person-rule {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #b08746;
+  font-size: 14px;
+  width: 100%;
+  padding-top: 19px;
+}
+.faculty-section .glow-card .person-rule::before,
+.faculty-section .glow-card .person-rule::after {
+  content: "";
+  display: block;
+  height: 1px;
+  width: 28px;
+  background: linear-gradient(90deg, transparent, #c6a46c);
+}
+.faculty-section .glow-card .person-rule::after {
+  background: linear-gradient(90deg, #c6a46c, transparent);
+}
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .programmes-section .glow-card-shell:nth-child(2) { --card-lift: -10px; }
+  .programmes-section .glow-card-shell:nth-child(2)[data-glow-active="true"] { --card-lift: -16px; }
+}
+@media (max-width: 800px) {
+  .programmes-section .glow-card-shell,
+  .faculty-section .glow-card-shell {
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+  }
+  .programmes-section .cards { gap: 25px; }
+  .programmes-section .glow-card.card {
+    min-height: 348px;
+    --folio-crown: 134px;
+    border-radius: 50% 50% 5px 5px / 97px 97px 5px 5px;
+    padding: 24px 24px 23px;
+  }
+  .programmes-section .glow-card.card::before {
+    border-radius: 50% 50% 3px 3px / 90px 90px 3px 3px;
+  }
+  .programmes-section .glow-card .cardtop {
+    height: 98px;
+    flex-basis: 98px;
+  }
+  .programmes-section .glow-card.card h3 { margin-top: 23px; font-size: 24px; }
+  .programmes-section .glow-card.card p { padding-bottom: 20px; }
+  .faculty-section .people { gap: 23px; }
+  .faculty-section .glow-card.person { min-height: 200px; padding: 62px 23px 28px; }
+}

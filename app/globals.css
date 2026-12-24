@@ -4084,3 +4084,98 @@ button,a{touch-action:manipulation}
   .introvisual-inner { min-height:218px; padding-inline:11px; }
   .admissionfacts b { font-size:18px; }
 }
+
+
+/* Darul Furqan hero: final dimensional motion pass.
+   The original rounded mihrab, five lanterns and Quran artwork remain intact. */
+.hero-premium-opening .hero-opening-art {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+.hero-premium-opening .sanctuary-mihrab-depth {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hero-premium-opening .hero-opening-arch {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+.hero-premium-opening .hero-opening-arch .mihrab-inner {
+  transform: translateZ(2px);
+}
+.hero-premium-opening .sanctuary-arch-trace {
+  pointer-events: none;
+  animation: dfArchTrace 26s linear infinite;
+}
+@keyframes dfArchTrace {
+  to { --sanctuary-trace-angle: 360deg; }
+}
+.hero-premium-opening .hanging-lantern {
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  animation: dfLanternSway 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-premium-opening .lantern-left { animation-delay: -2.1s; }
+.hero-premium-opening .lantern-right { animation-delay: -5.4s; }
+.hero-premium-opening .lantern-center { animation-delay: -1.2s; }
+.hero-premium-opening .lantern-mid-left { animation-delay: -4.2s; }
+.hero-premium-opening .lantern-mid-right { animation-delay: -6.3s; }
+.hero-premium-opening .hanging-lantern b {
+  position: relative;
+  transform: translateZ(12px);
+  filter: drop-shadow(0 0 9px rgba(226,190,111,.24));
+}
+@keyframes dfLanternSway {
+  0%,100% { rotate: -1.8deg; }
+  50% { rotate: 1.8deg; }
+}
+.hero-premium-opening .sanctuary-pool {
+  transform: perspective(700px) rotateX(58deg) translateZ(-18px);
+  animation: dfPoolGlow 12s ease-in-out infinite alternate;
+}
+@keyframes dfPoolGlow {
+  from { opacity:.48; scale:.96 1; }
+  to { opacity:.82; scale:1.04 1; }
+}
+.hero-premium-opening .sanctuary-floor {
+  transform: perspective(480px) rotateX(53deg) translateZ(-8px);
+  filter: blur(1px);
+}
+.hero-premium-opening .quran-opening {
+  transform: translateZ(42px);
+  transform-style: preserve-3d;
+  animation: dfQuranFloat 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-premium-opening .quran-book {
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 16px 18px rgba(0,0,0,.35));
+}
+@keyframes dfQuranFloat {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+.hero-premium-opening .art-seal {
+  transform: translateZ(34px);
+  animation: dfSealFloat 8s ease-in-out infinite;
+}
+@keyframes dfSealFloat {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@media (max-width:800px) {
+  .hero-premium-opening .sanctuary-arch-trace { animation-duration:34s; }
+  .hero-premium-opening .hanging-lantern { animation-duration:10s; }
+  .hero-premium-opening .quran-opening { animation-duration:8s; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-premium-opening .sanctuary-arch-trace,
+  .hero-premium-opening .hanging-lantern,
+  .hero-premium-opening .sanctuary-pool,
+  .hero-premium-opening .quran-opening,
+  .hero-premium-opening .art-seal {
+    animation:none!important;
+    will-change:auto;
+  }
+}

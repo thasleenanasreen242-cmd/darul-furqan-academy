@@ -2327,11 +2327,42 @@ button,a{touch-action:manipulation}
   }
 }
 
-/* Dimensional academy cards. A stable perspective wrapper receives pointer
-   input, while the card surface and its ornament move independently. */
+/* Home cards share the academy's existing interior-page identity:
+   emerald geometric walls, crisp ivory panels and fine antique-gold rules. */
+.programmes-section,
+.faculty-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f5edda;
+  background:
+    radial-gradient(ellipse at 70% 38%, rgba(23,99,78,.42), transparent 46%),
+    linear-gradient(115deg,#03271f 0%,#074535 55%,#082e25 100%);
+}
+.programmes-section::before,
+.faculty-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .13;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='130' height='130' viewBox='0 0 130 130' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d5b56f' stroke-width='1'%3E%3Cpath d='M65 0 130 65 65 130 0 65Z M65 17 113 65 65 113 17 65Z M0 0 130 130 M130 0 0 130 M65 0V130 M0 65H130'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 130px 130px;
+}
+.programmes-section .section-head h2,
+.faculty-section .section-head h2 { color: #f5edda; }
+.programmes-section .section-head h2 em,
+.faculty-section .section-head h2 em { color: #dfbd75; }
+.programmes-section .section-head p,
+.faculty-section .section-head p { color: #d0ddd4; }
+.programmes-section .section-head .eyebrow,
+.faculty-section .section-head .eyebrow { color: #e0c17e; }
+
 .programmes-section .cards,
 .faculty-section .people {
-  gap: clamp(18px, 2.15vw, 28px);
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(18px,2vw,25px);
 }
 .glow-card-shell {
   --card-light-x: 23%;
@@ -2339,206 +2370,109 @@ button,a{touch-action:manipulation}
   --card-tilt-x: 0deg;
   --card-tilt-y: 0deg;
   --card-lift: 0px;
-  min-width: 0;
   height: 100%;
+  min-width: 0;
   position: relative;
   perspective: 950px;
   z-index: 0;
 }
-.glow-card-shell[data-glow-active="true"] {
-  --card-lift: -7px;
-  z-index: 2;
-}
+.glow-card-shell[data-glow-active="true"] { --card-lift: -3px; z-index: 2; }
 .glow-card-shell .glow-card {
-  --card-edge: rgba(176, 137, 66, .39);
-  --card-shine: rgba(239, 210, 142, .38);
-  --card-halo: rgba(194, 147, 60, .17);
-  --card-border-hot: rgba(216, 169, 82, .9);
   position: relative;
   min-width: 0;
   height: 100%;
-  overflow: visible;
-  border-radius: 17px;
-  border: 1px solid var(--card-edge);
-  padding: 29px 28px 26px;
-  background:
-    radial-gradient(ellipse at 13% 4%, #fffef9 0%, transparent 66%),
-    linear-gradient(140deg, #fcf9f0, #f2ecdf 100%);
-  box-shadow:
-    0 2px 0 rgba(255, 255, 255, .8) inset,
-    0 -2px 0 rgba(171, 128, 47, .10) inset,
-    0 7px 0 -3px rgba(140, 110, 56, .16),
-    0 15px 34px rgba(37, 58, 40, .095),
-    0 0 24px var(--card-halo);
-  transform-style: preserve-3d;
+  border: 1px solid rgba(201,164,92,.68);
+  border-radius: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg,#fffdf8,#f1eadb);
+  box-shadow: 0 16px 38px rgba(0,0,0,.16);
+  padding: clamp(24px,2.55vw,36px);
+  transform: translateY(var(--card-lift)) rotateX(calc(var(--card-tilt-x) * .35)) rotateY(calc(var(--card-tilt-y) * .35));
   transform-origin: center;
-  transform: translateY(var(--card-lift)) rotateX(var(--card-tilt-x)) rotateY(var(--card-tilt-y));
   transition: transform .26s cubic-bezier(.2,.75,.25,1), box-shadow .32s ease, border-color .32s ease;
 }
 .glow-card-shell .glow-card::before {
   content: "";
   position: absolute;
-  inset: 1px;
-  border: 0;
-  border-radius: 16px;
+  inset: 7px;
+  border: 1px solid #c9a45c22;
   pointer-events: none;
-  background: radial-gradient(ellipse at var(--card-light-x) var(--card-light-y),
-    var(--card-shine), transparent 60%);
-  opacity: .62;
-  transition: opacity .28s;
-  z-index: 0;
+  z-index: 1;
 }
 .glow-card-shell .glow-card::after {
   content: "";
   position: absolute;
-  inset: -1px;
-  padding: 1px;
-  border-radius: inherit;
+  inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at var(--card-light-x) var(--card-light-y),
-      var(--card-border-hot) 0%, rgba(241, 218, 164, .65) 25%, transparent 62%),
-    linear-gradient(145deg, rgba(255,255,255,.7), transparent 45%, rgba(166,120,47,.22));
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: .72;
-  transition: opacity .28s;
-  z-index: 1;
+  background: radial-gradient(ellipse at var(--card-light-x) var(--card-light-y), rgba(244,213,146,.25), transparent 64%);
+  opacity: 0;
+  transition: opacity .28s ease;
+  z-index: 0;
 }
-.glow-card-shell[data-glow-active="true"] .glow-card,
-.glow-card-shell .glow-card:focus-within {
-  border-color: var(--card-border-hot);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.75) inset,
-    0 -2px 0 rgba(181,139,58,.12) inset,
-    0 11px 0 -5px rgba(144, 103, 39, .14),
-    0 25px 48px rgba(27, 51, 34, .15),
-    0 0 31px var(--card-halo);
+.glow-card-shell .glow-card > * { position: relative; z-index: 2; }
+.glow-card-shell[data-glow-active="true"] .glow-card {
+  border-color: #e1bd76;
+  box-shadow: 0 20px 42px rgba(0,0,0,.23), 0 0 20px rgba(201,164,92,.14);
 }
-.glow-card-shell[data-glow-active="true"] .glow-card::before,
 .glow-card-shell[data-glow-active="true"] .glow-card::after { opacity: 1; }
-.glow-card-shell .glow-card > * {
-  position: relative;
-  z-index: 2;
-  backface-visibility: hidden;
-}
-.glow-card-shell .glow-card > h3,
-.glow-card-shell .glow-card > p { transform: translateZ(9px); }
-.glow-card-shell .glow-card > .cardtop,
-.glow-card-shell .glow-card > .avatar { transform: translateZ(17px); }
 
-/* Existing three programme cards — ivory bookends around the emerald focus. */
-.programmes-section .glow-card.card { min-height: 288px; }
+.programmes-section .glow-card.card { min-height: 320px; }
 .programmes-section .glow-card .cardtop {
-  color: #967139;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  color: #a17a35;
+  margin-bottom: 15px;
 }
 .programmes-section .glow-card .cardtop span {
-  font-size: 21px;
+  font: 700 10px/1.5 'DM Sans',sans-serif;
+  letter-spacing: .18em;
 }
 .programmes-section .glow-card .cardtop b {
-  display: grid;
-  place-items: center;
-  width: 45px;
-  height: 45px;
-  font-size: 24px;
-  line-height: 1;
-  border-radius: 11px;
-  color: #e9cd93;
-  border: 1px solid #b99553;
-  background: radial-gradient(circle at 32% 20%, #226c51, #09382b 78%);
-  box-shadow: 0 4px 10px rgba(8, 53, 37, .19), inset 0 1px 0 rgba(235, 214, 158, .24);
+  display: block;
+  font: 400 38px/1.5 Amiri,serif;
+  color: #b18a48;
 }
 .programmes-section .glow-card h3 {
-  font-size: clamp(22px, 2.1vw, 26px);
-  line-height: 1.2;
-  margin: 24px 0 12px;
+  font: 600 clamp(24px,2.2vw,29px)/1.2 'Playfair Display',serif;
+  color: #073f32;
+  margin: 14px 0 20px;
 }
 .programmes-section .glow-card p {
-  color: #465e50;
   font-size: 14px;
-  line-height: 1.75;
-  padding-bottom: 20px;
+  color: #68766e;
+  line-height: 2;
+  margin: 0;
 }
-.programmes-section .glow-card .cardbottom {
-  margin-top: auto;
-  border-color: rgba(176, 137, 66, .28);
-  font-weight: 600;
-  font-size: 9px;
-  letter-spacing: .09em;
-  color: #876327;
-}
-.programmes-section .glow-card.featured-card {
-  --card-edge: rgba(215, 180, 110, .7);
-  --card-shine: rgba(232, 199, 126, .22);
-  --card-halo: rgba(168, 125, 51, .30);
-  --card-border-hot: #f2d396;
-  background:
-    radial-gradient(ellipse at 17% 0%, #24684d 0%, transparent 65%),
-    linear-gradient(145deg, #0b4937 0%, #062e25 100%);
-  box-shadow:
-    0 2px 0 rgba(225, 193, 125, .15) inset,
-    0 7px 0 -3px #153a2e,
-    0 17px 35px rgba(10, 50, 35, .25),
-    0 0 30px var(--card-halo);
-}
-.programmes-section .glow-card.featured-card .cardtop span,
-.programmes-section .glow-card.featured-card .cardbottom { color: #e0c38c; }
-.programmes-section .glow-card.featured-card h3 { color: #fff4db; }
-.programmes-section .glow-card.featured-card p { color: #dce9de; }
-.programmes-section .glow-card.featured-card .cardtop b {
-  color: #214130;
-  background: linear-gradient(145deg, #efd7a0, #c9a45c);
-  box-shadow: 0 4px 22px rgba(211, 171, 94, .32), inset 0 1px 0 #fff1ce;
-}
-.programmes-section .glow-card.featured-card::after { opacity: .9; }
-.programmes-section .glow-card-shell[data-glow-active="true"] .featured-card {
-  box-shadow:
-    0 2px 0 rgba(225, 193, 125, .23) inset,
-    0 9px 0 -4px #153a2e,
-    0 29px 53px rgba(6, 45, 31, .29),
-    0 0 38px rgba(205, 167, 90, .32);
-}
-
-/* Faculty cards retain their names, roles and Arabic letter medallions. */
-.faculty-section .glow-card.person {
-  min-height: 254px;
-  padding: 31px 24px 24px;
-  --card-halo: rgba(166, 129, 61, .15);
-}
+.faculty-section .glow-card.person { min-height: 272px; padding-top: 34px; }
 .faculty-section .glow-card .avatar {
-  width: 78px;
-  height: 78px;
-  margin-bottom: 20px;
-  background: radial-gradient(circle at 35% 23%, #28795b, #124d38 46%, #062d24 95%);
-  border-color: #c5a35f;
-  box-shadow:
-    0 0 0 5px rgba(201,164,92,.16),
-    0 0 0 6px rgba(201,164,92,.25),
-    0 8px 15px rgba(14,60,42,.17),
-    0 0 25px rgba(188,147,68,.23),
-    inset 0 1px 4px rgba(255,229,158,.24);
+  width: 68px;
+  height: 68px;
+  margin-bottom: 23px;
+  color: #a17a35;
+  background: transparent;
+  border: 1px solid rgba(177,138,72,.65);
+  box-shadow: 0 0 0 5px rgba(201,164,92,.10);
 }
 .faculty-section .glow-card h3 {
-  font-size: clamp(19px, 1.8vw, 22px);
+  font-size: clamp(19px,1.8vw,23px);
   line-height: 1.3;
-  color: #0d4837;
+  color: #073f32;
+  margin-bottom: 12px;
 }
-.faculty-section .glow-card p {
-  color: #4e6555;
-  font-size: 13px;
-  line-height: 1.7;
-}
-.faculty-section .glow-card .person-rule { padding-top: 18px; color: #a47a35; }
+.faculty-section .glow-card p { font-size: 13px; line-height: 1.85; color: #68766e; }
+.faculty-section .glow-card .person-rule { color: #b18a48; padding-top: 18px; }
 
 @media (max-width: 800px) {
   .programmes-section .cards, .faculty-section .people {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0,1fr);
     gap: 19px;
   }
-  .glow-card-shell .glow-card { padding: 24px 23px 23px; border-radius: 15px; }
+  .glow-card-shell .glow-card { padding: 25px 25px 28px; }
   .programmes-section .glow-card.card { min-height: 0; }
-  .programmes-section .glow-card h3 { margin-top: 17px; }
-  .programmes-section .glow-card p { padding-bottom: 17px; }
+  .programmes-section .glow-card .cardtop { gap: 10px; margin-bottom: 9px; }
+  .programmes-section .glow-card h3 { margin: 12px 0 15px; }
   .faculty-section .glow-card.person { min-height: 220px; }
 }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
@@ -2547,6 +2481,56 @@ button,a{touch-action:manipulation}
     transform: none !important;
     transition: none !important;
   }
-  .glow-card-shell .glow-card::before,
-  .glow-card-shell .glow-card::after { transition: none !important; }
+  .glow-card-shell .glow-card::after { transition: none !important; opacity: 0; }
+}
+
+/* Keep the complete navigation on one line without compressing link labels.
+   On compact desktops/tablets the brand and enquiry action share the first
+   row, leaving a full-width second row for all nine navigation links. */
+@media (min-width: 801px) {
+  .nav > .navinner {
+    width: min(1460px, calc(100% - 48px));
+    gap: clamp(14px, 1.5vw, 24px);
+  }
+  .navinner > .brand,
+  .navinner > .navcta {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .navinner > .menu-toggle { display: none; }
+  .navinner > .navlinks {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 1.25vw, 23px);
+    font-size: clamp(11px, .92vw, 13px);
+    white-space: nowrap;
+  }
+  .navinner > .navlinks a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 801px) and (max-width: 1099px) {
+  .nav > .navinner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    height: auto;
+    padding-block: 9px 3px;
+    gap: 4px 16px;
+  }
+  .navinner > .brand { grid-area: 1 / 1; justify-self: start; }
+  .navinner > .navcta { grid-area: 1 / 2; justify-self: end; }
+  .navinner > .navlinks {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
 }

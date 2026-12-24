@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import BackButton from "./BackButton";
 
@@ -13,7 +13,60 @@ const links = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  return <><div className="topline"><div className="container toplineinner"><span>KARINGANAD · KOPPAM · KERALA, INDIA</span><span className="toplinearabic" lang="ar" dir="rtl">أَهْلًا وَسَهْلًا</span><span>A JOURNEY WITH THE HOLY QURAN</span></div></div><header className="nav"><div className="container navinner"><a className="brand" href="/" aria-label="Darul Furqan home"><span className="brandmark brandmark-image" aria-hidden="true"><img src="/images/darul-furqan-brand-logo.webp" alt="" width={240} height={300} decoding="async"/></span><span className="brandname">Darul Furqan<small>Hifz &amp; Thajveed Academy</small></span></a><button className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="academy-main-navigation" onClick={()=>setOpen(!open)}><span aria-hidden="true">{open ? "×" : "☰"}</span><span className="menu-toggle-label">{open ? "CLOSE" : "MENU"}</span></button><nav id="academy-main-navigation" className={open ? "navlinks navlinks-open" : "navlinks"} aria-label="Main navigation">{links.map(([href,label])=><a key={href} href={href} aria-current={pathname===href ? "page" : undefined} onClick={()=>setOpen(false)}>{label}</a>)}</nav><a className="btn navcta" href="https://wa.me/919946878029" target="_blank" rel="noreferrer">ENQUIRE NOW <span className="button-arrow" aria-hidden="true">↗</span></a></div></header></>;
+  const header = useRef<HTMLElement>(null);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuToggle.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 801px)");
+    const onResize = () => { if (desktop.matches) setOpen(false); };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [open]);
+
+  return (
+    <>
+      <div className="topline">
+        <div className="container toplineinner">
+          <span>KARINGANAD · KOPPAM · KERALA, INDIA</span>
+          <span className="toplinearabic" lang="ar" dir="rtl">أَهْلًا وَسَهْلًا</span>
+          <span>A JOURNEY WITH THE HOLY QURAN</span>
+        </div>
+      </div>
+      <header className="nav" ref={header}>
+        <div className="container navinner">
+          <a className="brand" href="/" aria-label="Darul Furqan home">
+            <span className="brandmark brandmark-image" aria-hidden="true"><img src="/images/darul-furqan-brand-logo.webp" alt="" width={240} height={300} decoding="async"/></span>
+            <span className="brandname">Darul Furqan<small>Hifz &amp; Thajveed Academy</small></span>
+          </a>
+          <button ref={menuToggle} className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="academy-main-navigation" onClick={() => setOpen(value => !value)}>
+            <span aria-hidden="true">{open ? "×" : "☰"}</span>
+            <span className="menu-toggle-label">{open ? "CLOSE" : "MENU"}</span>
+          </button>
+          <nav id="academy-main-navigation" className={open ? "navlinks navlinks-open" : "navlinks"} aria-label="Main navigation">
+            {links.map(([href,label]) => <a key={href} href={href} aria-current={pathname===href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
+            <a className="mobile-nav-enquiry" href="https://wa.me/919946878029" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Enquire on WhatsApp <span aria-hidden="true">↗</span></a>
+          </nav>
+          <a className="btn navcta" href="https://wa.me/919946878029" target="_blank" rel="noreferrer">ENQUIRE NOW <span className="button-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+    </>
+  );
 }
 
 export function FooterNavigation() {

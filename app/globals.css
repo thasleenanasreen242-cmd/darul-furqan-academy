@@ -3919,3 +3919,168 @@ button,a{touch-action:manipulation}
   .academy-whatsapp-float { transition:none; }
   .academy-whatsapp-float:hover { transform:none; }
 }
+
+/* Compact, touch-first mobile polish. Desktop layouts are unchanged. */
+.navinner > .navlinks .mobile-nav-enquiry { display:none !important; }
+
+@media (max-width:800px) {
+  html { scroll-padding-top:86px; }
+  .container { width:min(calc(100% - 36px),680px); }
+  .topline { font-size:9px; padding:5px 0; }
+  .toplineinner { gap:8px; flex-wrap:wrap; }
+  .toplinearabic { font-size:18px; }
+  .navinner { min-height:70px; gap:12px; padding-block:8px; }
+  .navinner > .brand { gap:10px; }
+  .brandmark.brandmark-image { width:44px; height:52px; padding:4px; flex-shrink:0; }
+  .brandname { font-size:clamp(16px,4.4vw,20px); line-height:1.15; }
+  .brandname small { font-size:8px; letter-spacing:.075em; margin-top:5px; }
+  .navinner > .menu-toggle {
+    width:48px !important;
+    min-width:48px !important;
+    flex-basis:48px !important;
+    min-height:48px;
+    font-size:23px;
+  }
+  .navinner > .navlinks.navlinks-open {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    max-height:min(68dvh,420px);
+    padding:10px !important;
+    border-radius:0 0 4px 4px;
+  }
+  .navinner > .navlinks a {
+    min-height:48px;
+    justify-content:center;
+    font-size:14px;
+    font-weight:600;
+    text-align:center;
+    padding:10px 6px;
+  }
+  .navinner > .navlinks a[href="/contact"] { grid-column:1/-1; }
+  .navinner > .navlinks.navlinks-open .mobile-nav-enquiry {
+    display:flex !important;
+    grid-column:1/-1;
+    gap:10px;
+    color:#fffaf0;
+    background:#073f32;
+    border:1px solid #c9a45c;
+  }
+  .navinner > .navlinks.navlinks-open .mobile-nav-enquiry:hover { background:#0b5946; color:#fff; }
+  .navinner > .navlinks a:focus-visible,.menu-toggle:focus-visible { outline:2px solid #a17a35; outline-offset:2px; }
+
+  /* More content above the fold, without reducing the legibility or removing artwork. */
+  .hero-premium-opening .hero-inner { width:min(620px,calc(100% - 36px)); gap:18px; padding:27px 0 23px; }
+  .hero-premium-opening .hero-kicker { font-size:9px; line-height:1.45; gap:8px; }
+  .hero-premium-opening .hero-opening-calligraphy { margin-top:13px; }
+  .hero-premium-opening h1 { margin:6px 0 13px; }
+  .hero-premium-opening .hero-copy p { font-size:15px; line-height:1.65; }
+  .hero-premium-opening .hero-actions { margin-top:18px; gap:9px; }
+  .hero-premium-opening .hero-actions .btn,
+  .hero-premium-opening .hero-actions .textlink { min-height:50px; font-size:14px; }
+  .hero-premium-opening .hero-note { margin-top:15px; }
+  .hero-premium-opening .hero-opening-art { min-height:clamp(370px,108vw,500px); }
+  .hero-premium-opening .hero-bottom { padding-block:10px; }
+
+  /* Reduce oversized gaps and preserve the existing content and card decoration. */
+  .section,.admission { padding-block:48px; }
+  .introgrid,.contactgrid { gap:24px; }
+  .introvisual { min-height:275px; }
+  .introvisual-inner { min-height:253px; padding:29px 17px; }
+  .introcopy h2,.section-head h2,.contactgrid h2,.admission h2 { text-wrap:balance; }
+  .introcopy p,.section-head p,.contactgrid>div>p,.admission p { font-size:15px; line-height:1.65; }
+  .featureline { margin-top:17px; }
+  .featureline span { font-size:14px; line-height:1.6; }
+  .underlined-link { min-height:44px; display:inline-flex; gap:8px; align-items:center; margin-top:20px; padding-block:8px; font-size:13px; }
+  .section-head { margin-bottom:23px; }
+  .glow-card-shell .glow-card { padding:21px 23px; }
+  .programmes-section .glow-card.card { min-height:0; }
+  .programmes-section .glow-card .cardtop { flex-direction:row; align-items:center; gap:13px; margin-bottom:8px; }
+  .programmes-section .glow-card .cardtop b { font-size:34px; line-height:1.1; }
+  .programmes-section .glow-card .cardtop::after { width:32px; height:32px; }
+  .programmes-section .glow-card h3 { font-size:clamp(23px,5.8vw,27px); margin:10px 0 12px; }
+  .programmes-section .glow-card p { font-size:15px; line-height:1.65; }
+  .faculty-section .glow-card.person { min-height:0; padding:23px 21px 20px; }
+  .faculty-section .glow-card .avatar { width:61px; height:61px; margin-bottom:12px; }
+  .faculty-section .glow-card h3 { margin-bottom:7px; }
+  .faculty-section .glow-card p { font-size:14px; line-height:1.55; }
+  .faculty-section .glow-card .person-rule { margin-top:12px; }
+  .admissionfacts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-items:start; margin-top:22px; }
+  .admissionfacts span { font-size:11px; line-height:1.5; }
+  .admissionfacts b { font-size:20px; }
+  .admission-action { min-width:0; width:100%; gap:12px; align-items:center; }
+  #admissions.admission .admission-seal { width:82px; height:82px; }
+  .admission-action .btn { width:100%; justify-content:center; text-align:center; }
+  .contactgrid .btn { width:100%; justify-content:center; text-align:center; }
+  .contactbox { padding:23px 19px; }
+
+  .academy-inner-page .page-hero { padding-block:30px; }
+  .academy-inner-page .page-hero .page-hero-layout { gap:17px; }
+  .academy-inner-page .page-hero h1 { font-size:clamp(31px,7.8vw,46px); }
+  .academy-inner-page .page-hero p,
+  .academy-inner-page .page-section p,
+  .academy-inner-page .page-section li { font-size:15px; line-height:1.65; }
+  .academy-inner-page .page-section { padding-block:42px; }
+  .page-programmes .programme-panel { padding:23px 21px; }
+  .page-programmes .programme-panel .programme-arabic { width:58px; height:58px; margin:13px 0 6px; font-size:31px; }
+  .page-faculty .faculty-person { min-height:0; padding:26px 22px; }
+  .page-faculty .faculty-person .avatar { width:76px; height:76px; margin:6px auto 16px; font-size:42px; }
+  .page-faculty .faculty-person p { margin-bottom:12px; }
+  .page-management .management-card { padding:11px 11px 19px; }
+  .management-profile-copy { padding:16px 8px 3px; }
+  .page-admissions .admission-form input,.page-admissions .admission-form textarea { font-size:16px; min-height:48px; }
+  .page-admissions .admission-form label { font-size:14px; }
+  .page-admissions .admission-form .btn,.page-contact .contact-detail-card .btn {
+    width:100%; justify-content:center; text-align:center; min-height:48px;
+    white-space:normal;
+  }
+  .academy-map-section .map-frame { height:205px; }
+  .academy-map-section .map-directions { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+  .contactbox a[href^="tel:"],.contact-detail-card a[href^="tel:"] {
+    display:inline-flex; align-items:center; min-height:44px; font-size:15px;
+  }
+
+  /* Both quick actions remain reachable without stacking over the same content. */
+  .academy-back-wrap {
+    left:auto; right:max(12px,env(safe-area-inset-right) + 8px);
+    bottom:max(18px,env(safe-area-inset-bottom) + 8px);
+  }
+  .academy-back { min-height:44px; font-size:11px; }
+  body:has(.academy-back-wrap) .academy-whatsapp-float { bottom:max(18px,env(safe-area-inset-bottom) + 8px); }
+  .footer { padding-top:34px; padding-bottom:calc(86px + env(safe-area-inset-bottom)); }
+  .footer .footergrid { gap:24px; }
+  .footer .footergrid .brand { gap:10px; }
+  .footer-intro,.footer p { font-size:14px; line-height:1.6; }
+  .footer-nav-list a { font-size:15px; min-height:44px; width:100%; display:flex; align-items:center; padding-block:6px; }
+  .footergrid > div:last-child a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; gap:5px; }
+  .footer-dua { margin:25px 0 20px; }
+  .copyright { font-size:11px; line-height:1.5; }
+}
+
+@media (min-width:600px) and (max-width:800px) {
+  .programmes-section .cards,.faculty-section .people,
+  .academy-inner-page .programme-grid,.academy-inner-page .faculty-grid,
+  .academy-inner-page .management-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:16px;
+  }
+  .page-management .management-grid { max-width:680px; }
+  .programmes-section .cards > :last-child:nth-child(odd),
+  .faculty-section .people > :last-child:nth-child(odd),
+  .academy-inner-page .programme-grid > :last-child:nth-child(odd),
+  .academy-inner-page .faculty-grid > :last-child:nth-child(odd),
+  .academy-inner-page .management-grid > :last-child:nth-child(odd) {
+    grid-column:1/-1; width:calc((100% - 16px)/2); justify-self:center;
+  }
+}
+@media (max-width:360px) {
+  .container { width:calc(100% - 30px); }
+  .brandmark.brandmark-image { width:42px; height:49px; }
+  .brandname { font-size:16px; }
+  .brandname small { font-size:7.5px; }
+  .hero-premium-opening .hero-inner { width:calc(100% - 34px); }
+  .hero-premium-opening .hero-opening-art { min-height:405px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-inner > * { top:-5px; }
+  .introvisual { min-height:240px; }
+  .introvisual-inner { min-height:218px; padding-inline:11px; }
+  .admissionfacts b { font-size:18px; }
+}

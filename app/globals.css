@@ -2550,3 +2550,58 @@ button,a{touch-action:manipulation}
   .glow-card-shell .glow-card::before,
   .glow-card-shell .glow-card::after { transition: none !important; }
 }
+
+/* Bilingual accents on the restored glowing cards. Real Arabic programme
+   labels take the place of decorative numbers; faculty roles get understated
+   Arabic counterparts. The English content and card geometry are preserved. */
+.programmes-section .glow-card .cardtop {
+  gap: 12px;
+}
+.programmes-section .glow-card .cardtop .card-arabic-label {
+  min-width: 0;
+  font-family: 'Noto Naskh Arabic', 'Amiri', serif !important;
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(20px, 1.85vw, 25px);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #856331;
+  text-align: left;
+  overflow-wrap: normal;
+}
+.programmes-section .glow-card .cardtop b { flex: 0 0 45px; }
+.programmes-section .glow-card.featured-card .cardtop .card-arabic-label {
+  color: #ead099;
+  text-shadow: 0 0 14px rgba(233, 198, 114, .15);
+}
+.faculty-section .glow-card.person .person-arabic-role {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 15px;
+  max-width: 100%;
+  color: #876530;
+  font: 600 clamp(16px, 1.5vw, 19px)/1.5 'Noto Naskh Arabic', 'Amiri', serif;
+  letter-spacing: 0;
+  text-align: center;
+  transform: translateZ(7px);
+}
+.faculty-section .glow-card.person .person-arabic-role::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c29c59 50%, transparent);
+}
+@media (max-width: 800px) {
+  .programmes-section .glow-card .cardtop .card-arabic-label { font-size: 23px; }
+  .faculty-section .glow-card.person .person-arabic-role { font-size: 18px; }
+}
+@media (max-width: 360px) {
+  .programmes-section .glow-card .cardtop .card-arabic-label { font-size: 20px; }
+  .faculty-section .glow-card.person .person-arabic-role { font-size: 16px; }
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .faculty-section .glow-card.person .person-arabic-role { transform: none; }
+}

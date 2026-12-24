@@ -2886,3 +2886,101 @@ button,a{touch-action:manipulation}
 @media (max-width: 420px) {
   .brandmark.brandmark-image { width: 40px; height: 47px; padding: 3px; border-radius: 20px 20px 4px 4px; }
 }
+
+/* Monumental Thuluth letterforms, inspired by the hand-lettered reference.
+   The mihrab name and shared brand logo stay as their approved image assets.
+   Use Sulus for compact script and Quranic marks missing from Tholoth. */
+@font-face {
+  font-family: 'Arabeyes Tholoth';
+  src: url('/fonts/Arabeyes-Tholoth.woff') format('woff'), url('/fonts/Arabeyes-Tholoth.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'UKIJ Sulus';
+  src: url('/fonts/UKIJ-Sulus-Tom.woff') format('woff'), url('/fonts/UKIJ-Sulus-Tom.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --arabic-display: 'Arabeyes Tholoth', 'UKIJ Sulus', 'Katibeh', 'Amiri', serif;
+  --arabic-compact: 'UKIJ Sulus', 'Noto Naskh Arabic', 'Amiri', serif;
+}
+.toplinearabic,
+.hero-premium-opening .hero-opening-calligraphy,
+.calligraphy-wall span,
+.intro-arabic,
+.admission-seal,
+.contact-emblem,
+.page-hero-arabic,
+.gallery-ornament[lang="ar"],
+.footer-dua,
+.faculty-section .avatar,
+.faculty-person .avatar {
+  font-family: var(--arabic-display) !important;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+}
+.hero-premium-opening .hero-opening-calligraphy {
+  font-size: clamp(30px, 3vw, 43px);
+  line-height: 1.5;
+  -webkit-text-stroke: .25px currentColor;
+}
+.intro-arabic {
+  font-size: clamp(47px, 5.6vw, 80px);
+  line-height: 1.35;
+  -webkit-text-stroke: .45px currentColor;
+}
+.toplinearabic { font-size: 20px; line-height: 1.3; }
+.admission-seal { font-size: 22px; line-height: 1.3; }
+.contact-emblem { font-size: 34px; line-height: 1.45; }
+.page-hero-arabic { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.5; -webkit-text-stroke: .2px currentColor; }
+.gallery-ornament[lang="ar"] { font-size: clamp(28px, 3.6vw, 48px); line-height: 1.5; }
+.footer-dua { font-size: clamp(26px, 3.1vw, 41px); line-height: 1.5; }
+.faculty-section .avatar, .faculty-person .avatar { font-size: 40px; line-height: 1.2; }
+/* Sulus has the superscript alef, vowel marks and verse marker used in
+   the Basmala and Quran. Keep the complete original verses as real text. */
+.arabic-basmala,
+.quran-cover-title,
+.quran-page-surah-title,
+.quran-single-ayah,
+.quran-single-ayah .quran-ayah,
+.quran-single-ayah .quran-ayah-number {
+  font-family: var(--arabic-compact) !important;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+.hero-bottom .arabic-basmala, .copyright .arabic-basmala {
+  font-size: 16px;
+  line-height: 1.4;
+  text-transform: none;
+}
+.quran-single-ayah .quran-ayah {
+  width: 100%;
+  white-space: normal;
+  transform: none;
+  font-size: 12px;
+  line-height: 1.55;
+  text-shadow: none;
+  overflow-wrap: normal;
+}
+@media (max-width: 900px) {
+  .quran-single-ayah .quran-ayah { font-size: 11px; }
+}
+@media (max-width: 800px) {
+  .hero-premium-opening .hero-opening-calligraphy { font-size: clamp(27px, 7.6vw, 37px); line-height: 1.45; }
+  .intro-arabic { font-size: clamp(47px, 12vw, 70px); }
+  .page-hero-arabic { font-size: clamp(25px, 7vw, 35px); }
+  .gallery-ornament[lang="ar"] { font-size: clamp(25px, 6.6vw, 39px); }
+  .toplinearabic { font-size: 18px; }
+  .hero-bottom .arabic-basmala, .copyright .arabic-basmala { font-size: 15px; }
+}
+@media (max-width: 700px) {
+  .quran-single-ayah .quran-ayah { font-size: 9px; line-height: 1.45; }
+}

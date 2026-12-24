@@ -2809,3 +2809,53 @@ button,a{touch-action:manipulation}
   .brandcalligraphy small { font-size: 12px; }
   .hero-premium-opening .hero-opening-arch .mihrab-small { font-size: 18px; }
 }
+
+/* The supplied calligraphic style is translated into a compact bespoke
+   wordmark for the academy name inside the original rounded mihrab only. */
+.hero-premium-opening .hero-opening-arch .mihrab-inner {
+  padding-top: 25px;
+  padding-bottom: 80px;
+}
+.hero-premium-opening .hero-opening-arch .mihrab-inner > * { top: -5px; flex-shrink: 0; }
+.hero-premium-opening .hero-opening-arch .mihrab-star {
+  width: 29px;
+  height: 29px;
+  font-size: 17px;
+}
+.hero-premium-opening .hero-opening-arch .mihrab-wordmark {
+  display: grid;
+  place-items: center;
+  width: min(176px, 76%);
+  height: clamp(132px, 11.1vw, 165px);
+  margin: 3px 0 1px;
+  line-height: 0;
+  text-shadow: none;
+}
+.hero-premium-opening .hero-opening-arch .mihrab-wordmark img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px rgba(2,23,15,.32)) drop-shadow(0 0 13px rgba(215,181,107,.17));
+}
+.hero-premium-opening .hero-opening-arch .mihrab-rule { margin: 5px 0 8px; }
+.hero-premium-opening .hero-opening-arch .mihrab-small { margin-top: 8px; padding-top: 5px; }
+@media (max-width: 800px) {
+  .hero-premium-opening .hero-opening-arch .mihrab-inner { padding: 10px 12px 57px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-inner > * { top: 0; }
+  .hero-premium-opening .hero-opening-arch .mihrab-star { width: 23px; height: 23px; font-size: 14px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-wordmark {
+    width: min(140px,70%);
+    height: clamp(105px, 29vw, 137px);
+    margin: 1px 0 0;
+  }
+  .hero-premium-opening .hero-opening-arch .mihrab-rule { margin: 4px 0 5px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-small { margin-top: 6px; padding-top: 4px; }
+}
+@media (max-width: 420px) {
+  .hero-premium-opening .hero-opening-arch .mihrab-inner { padding: 7px 9px 42px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-wordmark { height: clamp(93px,29vw,120px); }
+}

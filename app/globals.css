@@ -3888,7 +3888,7 @@ button,a{touch-action:manipulation}
 /* Persistent access to academy enquiries, clear of the floating back control. */
 .academy-whatsapp-float {
   position:fixed;
-  left:max(24px, env(safe-area-inset-left) + 12px);
+  right:max(24px, env(safe-area-inset-right) + 12px);
   bottom:max(24px, env(safe-area-inset-bottom) + 12px);
   z-index:71;
   display:grid;
@@ -3907,13 +3907,13 @@ button,a{touch-action:manipulation}
 .academy-whatsapp-float:focus-visible { outline:2px solid #e7c77d; outline-offset:4px; }
 @media (max-width:800px) {
   .academy-whatsapp-float {
-    left:max(12px, env(safe-area-inset-left) + 8px);
+    right:max(12px, env(safe-area-inset-right) + 8px);
     bottom:max(18px, env(safe-area-inset-bottom) + 8px);
     width:50px;
     height:50px;
   }
   .academy-whatsapp-float svg { width:29px; height:29px; }
-  body:has(.academy-back-wrap) .academy-whatsapp-float { bottom:max(73px, env(safe-area-inset-bottom) + 55px); }
+  body:has(.academy-back-wrap) .academy-whatsapp-float { bottom:max(76px, env(safe-area-inset-bottom) + 60px); }
 }
 @media (prefers-reduced-motion:reduce) {
   .academy-whatsapp-float { transition:none; }
@@ -4045,7 +4045,7 @@ button,a{touch-action:manipulation}
     bottom:max(18px,env(safe-area-inset-bottom) + 8px);
   }
   .academy-back { min-height:44px; font-size:11px; }
-  body:has(.academy-back-wrap) .academy-whatsapp-float { bottom:max(18px,env(safe-area-inset-bottom) + 8px); }
+  body:has(.academy-back-wrap) .academy-whatsapp-float { bottom:max(76px,env(safe-area-inset-bottom) + 60px); }
   .footer { padding-top:34px; padding-bottom:calc(86px + env(safe-area-inset-bottom)); }
   .footer .footergrid { gap:24px; }
   .footer .footergrid .brand { gap:10px; }

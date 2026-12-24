@@ -3577,32 +3577,109 @@ button,a{touch-action:manipulation}
 .page-management .page-hero-motif span:nth-child(2) { inset:16px 17%; transform:rotate(0); }
 .page-management .page-hero-motif span:nth-child(3) { inset:0 11%; border-radius:50%; transform:rotate(0); }
 .academy-inner-page.page-management .page-section { background:linear-gradient(120deg,#032c23,#0c4838 55%,#062e25) !important; }
-.page-management .management-directory { max-width:1000px; }
-.page-management .management-grid { grid-template-columns:minmax(0,1fr); gap:15px; }
+/* Leadership profiles use actual photo slots. Until photographs are
+   supplied, show a neutral icon rather than resembling real staff members. */
+.page-management .management-directory { max-width:1160px; }
+.page-management .management-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch; }
 .page-management .management-card {
-  display:grid;
-  grid-template-columns:63px minmax(0,1.12fr) minmax(0,.88fr);
-  align-items:center;
-  gap:24px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
   text-align:left;
-  min-height:118px;
-  border-left:4px solid #c09b54 !important;
-  padding:25px 33px;
+  min-height:0;
+  border-radius:0;
+  border-bottom:3px solid #b8934d !important;
+  padding:14px 14px 25px;
 }
-.page-management .management-card .programme-arabic {
-  display:grid; place-items:center;
-  width:59px; height:59px;
-  margin:0;
+.page-management .management-card::before { z-index:1; pointer-events:none; }
+.management-portrait {
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border:1px solid #c5a15c;
+  background:
+    radial-gradient(ellipse at 50% 42%,#20664d,#0b4233 52%,#052c22 100%);
+  isolation:isolate;
+}
+.management-portrait::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:
+    linear-gradient(45deg,transparent 49%,#d5b46e36 49.5%,#d5b46e36 50.5%,transparent 51%),
+    linear-gradient(-45deg,transparent 49%,#d5b46e36 49.5%,#d5b46e36 50.5%,transparent 51%);
+  background-size:42px 42px;
+  opacity:.42;
+  mask-image:radial-gradient(ellipse at center,transparent 18%,#000 85%);
+  pointer-events:none;
+}
+.management-portrait::after {
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid #d4b57662;
+  pointer-events:none;
+}
+.management-portrait img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 32%;
+}
+.management-portrait-placeholder {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  color:#e7ce96;
+}
+.management-portrait-icon {
+  display:block;
+  position:relative;
+  width:84px;
+  height:91px;
+}
+.management-portrait-icon::before {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  width:36px;
+  height:36px;
+  border:1.5px solid #e5c982;
+  background:#c9a45c1c;
   border-radius:50%;
-  border:1px solid #b8934d;
-  box-shadow:inset 0 0 0 4px #c9a45c20;
-  color:#b18a48;
-  background:#f0e7d4;
-  font-size:30px;
+  transform:translateX(-50%);
 }
-.page-management .management-card h2 { font-size:clamp(20px,2.5vw,28px); margin:0; }
-.page-management .management-card p { padding-left:19px; margin:0; border-left:1px solid #c9a45c6b; }
-
+.management-portrait-icon::after {
+  content:"";
+  position:absolute;
+  height:35px;
+  width:70px;
+  bottom:7px;
+  left:50%;
+  transform:translateX(-50%);
+  border:1.5px solid #e5c982;
+  background:#c9a45c1c;
+  border-radius:36px 36px 5px 5px;
+}
+.management-portrait-label {
+  font-size:10px;
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:.1em;
+  color:#e5d6b5;
+}
+.management-profile-copy { padding:19px 10px 4px; }
+.page-management .management-card h2 { font-size:clamp(21px,2.25vw,27px); line-height:1.28; margin:0 0 12px; text-wrap:balance; }
+.page-management .management-card p { padding:11px 0 0; margin:0; border-left:none; border-top:1px solid #c9a45c60; font-size:13px; }
 /* Gallery: layered frames and a clean, light gallery canvas. No fabricated photos. */
 .academy-inner-page.page-gallery .page-hero {
   background:radial-gradient(ellipse at 18% 48%,#1f725466,transparent 46%),linear-gradient(112deg,#0b4a38,#042c23 74%) !important;
@@ -3758,10 +3835,10 @@ button,a{touch-action:manipulation}
   .page-programmes .programme-note .styled-list { columns:1; }
   .page-admissions .form-card { padding:25px 20px; }
   .page-faculty .faculty-person { min-height:245px; }
-  .page-management .management-card { grid-template-columns:52px minmax(0,1fr); gap:7px 15px; }
-  .page-management .management-card .programme-arabic { grid-row:1/3; width:46px; height:46px; font-size:25px; }
-  .page-management .management-card h2 { font-size:21px; margin:0; }
-  .page-management .management-card p { grid-column:2; margin:0; padding-left:0; border-left:none; }
+  .page-management .management-grid { max-width:450px; margin-inline:auto; }
+  .page-management .management-card { padding:12px 12px 20px; }
+  .page-management .management-card h2 { font-size:23px; }
+  .management-profile-copy { padding:17px 7px 2px; }
   .page-gallery .gallery-placeholder { padding:36px 19px; min-height:245px; }
   .page-gallery .gallery-types > article { min-height:0; }
   .page-achievements .gallery-placeholder { padding:32px 18px; min-height:240px; }
@@ -3773,5 +3850,5 @@ button,a{touch-action:manipulation}
   .page-hero-plaque .page-hero-arabic { font-size:20px; }
   .page-achievements .page-hero-plaque { gap:7px; }
   .page-admissions .admission-facts > div { flex-basis:77px; padding:13px 8px; }
-  .page-management .management-card { padding-inline:17px; }
+  .page-management .management-card { padding-inline:12px; }
 }

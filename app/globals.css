@@ -2984,3 +2984,242 @@ button,a{touch-action:manipulation}
 @media (max-width: 700px) {
   .quran-single-ayah .quran-ayah { font-size: 9px; line-height: 1.45; }
 }
+
+/* A gilded manuscript-inspired frame for the Quran calligraphy panel.
+   All ornament is CSS geometry: lightweight, genuinely responsive, and
+   separate from the Arabic inscription and the hero's architecture. */
+.introvisual {
+  padding: 12px;
+  border: 1px solid #c5a15c;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 7px, #d5b46e10 7px 8px),
+    linear-gradient(135deg, #17614b, #042c24 35%, #114936 76%, #072b23);
+  box-shadow: 0 21px 42px #073f3229, 0 4px 9px #021e151d, inset 0 0 0 3px #d6b97818;
+}
+.introvisual:before {
+  inset: 5px;
+  border-color: #d1b16a88;
+}
+.introvisual-inner {
+  isolation: isolate;
+  border-color: #c9a45caa;
+  min-height: 412px;
+  padding: 42px 19px;
+  background:
+    radial-gradient(ellipse at 49% 48%, #21644d 0%, #104738 39%, #073127 72%, #04271f 100%);
+  box-shadow: inset 0 0 0 2px #092c24, inset 0 0 0 3px #d7bc7a2b, inset 0 0 34px #011b1580;
+}
+.introvisual-inner:before {
+  inset: 0;
+  background: radial-gradient(ellipse at 35% 0%, #d5b78012, transparent 54%);
+  mask-image: none;
+  z-index: -1;
+}
+.introvisual-inner:after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  border: 1px solid #d5b46e4d;
+  pointer-events: none;
+}
+.intro-panel-pattern {
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(45deg, transparent 48.7%, #d4b37370 49%, #d4b37370 50.2%, transparent 50.6%),
+    linear-gradient(-45deg, transparent 48.7%, #d4b37370 49%, #d4b37370 50.2%, transparent 50.6%),
+    linear-gradient(0deg, transparent 49%, #d4b37330 49.3%, #d4b37330 50.2%, transparent 50.6%),
+    linear-gradient(90deg, transparent 49%, #d4b37330 49.3%, #d4b37330 50.2%, transparent 50.6%);
+  background-size: 42px 42px;
+  background-position: center;
+  opacity: .32;
+  mask-image: radial-gradient(ellipse at center, transparent 25%, #0008 59%, #000 93%);
+}
+.intro-panel-medallion {
+  position: absolute;
+  width: min(75%, 330px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  border: 1px solid #d5b46e38;
+  border-radius: 50%;
+  opacity: .76;
+  box-shadow: 0 0 0 5px #d5b46e0c, 0 0 0 6px #d5b46e2c, 0 0 28px #c6a15814;
+  pointer-events: none;
+}
+.intro-panel-medallion:before,
+.intro-panel-medallion:after {
+  position: absolute;
+  content: "";
+  inset: 10%;
+  border: 1px solid #d5b46e42;
+  transform: rotate(45deg);
+}
+.intro-panel-medallion:after { transform: rotate(0deg); }
+.intro-panel-medallion span {
+  position: absolute;
+  inset: 17%;
+  border: 1px solid #d5b46e32;
+  transform: rotate(22.5deg);
+}
+.intro-panel-medallion span:nth-child(2) { transform: rotate(67.5deg); }
+.intro-panel-medallion i {
+  position: absolute;
+  inset: 25%;
+  border: 1px solid #d5b46e25;
+  border-radius: 50%;
+}
+.intro-panel-corners {
+  position: absolute;
+  inset: 11px;
+  pointer-events: none;
+  z-index: 1;
+}
+.intro-panel-corners span {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-top: 1px solid #dec486c4;
+  border-left: 1px solid #dec486c4;
+  background:
+    linear-gradient(135deg, #c9a45c22, transparent 65%);
+}
+.intro-panel-corners span:before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #c9a45c9c;
+  border-right: 0;
+  border-bottom: 0;
+}
+.intro-panel-corners span:after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #e4c77d;
+  transform: rotate(45deg);
+  background: #bfa05e25;
+  box-shadow: inset 0 0 0 3px #092f26, inset 0 0 0 4px #bda05b80;
+}
+.intro-panel-corners span:nth-child(1) { left: 0; top: 0; }
+.intro-panel-corners span:nth-child(2) { right: 0; top: 0; transform: rotate(90deg); }
+.intro-panel-corners span:nth-child(3) { right: 0; bottom: 0; transform: rotate(180deg); }
+.intro-panel-corners span:nth-child(4) { left: 0; bottom: 0; transform: rotate(270deg); }
+.introcorner, .introcorner.bottom {
+  position: absolute;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48%;
+  max-width: 210px;
+  height: 29px;
+  gap: 12px;
+  top: 24px;
+  z-index: 1;
+}
+.introcorner.bottom { top: auto; bottom: 24px; }
+.introcorner:before, .introcorner:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d9bc7aab);
+}
+.introcorner:after { transform: rotate(180deg); }
+.introcorner i {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #e3c991;
+  box-shadow: 0 0 12px #d5b46e29;
+}
+.introcorner i:before, .introcorner i:after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  transform: rotate(45deg);
+  border: 1px solid #e3c991;
+}
+.introcorner i:after {
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid #d6b571;
+  background: #d5b46e3d;
+}
+.intro-inscription {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 0;
+}
+.intro-inscription:before {
+  content: "";
+  position: absolute;
+  inset: -13px -12px;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, #124a39de, #0d3c30be 48%, transparent 76%);
+  pointer-events: none;
+}
+.intro-inscription .intro-arabic {
+  max-width: 100%;
+  color: #f0d49a;
+  font-size: clamp(46px, 5.1vw, 75px);
+  text-shadow: 0 2px 0 #755b2e55, 0 3px 13px #031f16a3;
+  -webkit-text-stroke: .35px #d9b973;
+}
+.intro-inscription .intro-translation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #ead7ad;
+  white-space: nowrap;
+}
+.intro-inscription .intro-translation:before,
+.intro-inscription .intro-translation:after {
+  content: "";
+  width: 17px;
+  height: 1px;
+  background: #d3b46b8c;
+}
+@media (max-width: 800px) {
+  .introvisual { padding: 10px; min-height: 335px; }
+  .introvisual-inner { min-height: 313px; padding: 42px 17px; }
+  .intro-panel-pattern { background-size: 36px 36px; }
+  .intro-panel-corners span { width: 39px; height: 39px; }
+  .intro-panel-corners span:before { width: 23px; height: 23px; }
+  .intro-panel-corners span:after { width: 13px; height: 13px; top: 7px; left: 7px; box-shadow: inset 0 0 0 2px #092f26, inset 0 0 0 3px #bda05b80; }
+  .introcorner { top: 21px; }
+  .introcorner.bottom { bottom: 21px; }
+  .introcorner i { width: 17px; height: 17px; }
+  .introcorner i:after { inset: 4px; }
+  .intro-inscription .intro-arabic { font-size: clamp(42px, 11vw, 63px); }
+  .intro-inscription .intro-translation { font-size: 8px; gap: 7px; letter-spacing: .18em; margin-top: 10px; }
+  .intro-inscription .intro-translation:before, .intro-inscription .intro-translation:after { width: 12px; }
+}
+@media (max-width: 360px) {
+  .introvisual { min-height: 305px; }
+  .introvisual-inner { min-height: 283px; padding-inline: 11px; }
+  .intro-inscription .intro-arabic { font-size: 38px; }
+  .introcorner, .introcorner.bottom { width: 41%; }
+}

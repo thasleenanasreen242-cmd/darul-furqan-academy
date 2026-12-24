@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const fatiha = [
   "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
@@ -15,17 +15,41 @@ const fatiha = [
 export default function QuranBook() {
   const [page, setPage] = useState(0);
   const [paused, setPaused] = useState(false);
+  const book = useRef<HTMLDivElement>(null);
 
   const next = () => setPage((value) => (value + 1) % fatiha.length);
 
   useEffect(() => {
-    if (paused) return;
-    const timer = window.setInterval(next, 3400);
-    return () => window.clearInterval(timer);
+    const element = book.current;
+    if (!element || paused) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let timer: number | undefined;
+    const update = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+      // Keep the existing automatic recitation display, but allow ample reading time.
+      if (inView && !document.hidden && !preference.matches) {
+        timer = window.setInterval(() => setPage((value) => (value + 1) % fatiha.length), 12000);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    }, { threshold: 0.4 });
+    observer.observe(element);
+    preference.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      observer.disconnect();
+      preference.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
   }, [paused]);
 
   return (
-    <div className="quran-opening" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <div className="quran-opening" ref={book} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <div className="quran-glow" />
       <button type="button" className="quran-book-button" onClick={next} aria-label="Turn to the next Quran page" title="Turn the page">
         <span className="quran-book">

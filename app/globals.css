@@ -1429,46 +1429,6 @@ button,a{touch-action:manipulation}
 .hero-premium-opening .hero-opening-art {
   isolation: isolate;
 }
-.hero-premium-opening .hero-opening-arch {
-  width: min(390px, 88%);
-  height: 458px;
-  padding: 15px;
-  border: 2px solid #c9a45c;
-  border-radius: 0;
-  clip-path: polygon(50% 0, 94% 23%, 94% 100%, 6% 100%, 6% 23%);
-  background:
-    repeating-conic-gradient(from 0deg at 50% 27%, rgba(220,187,112,.14) 0deg 1deg, transparent 1deg 8deg),
-    linear-gradient(145deg, #174c39, #031f18 72%);
-  box-shadow: 0 0 0 7px rgba(201,164,92,.14), 0 24px 80px rgba(0,0,0,.42);
-}
-.hero-premium-opening .hero-opening-arch::before {
-  inset: 8px;
-  border: 1px solid rgba(226,195,126,.72);
-  border-radius: 0;
-  clip-path: polygon(50% 0, 94% 23%, 94% 100%, 6% 100%, 6% 23%);
-  background:
-    repeating-conic-gradient(from 0deg at 50% 28%, rgba(218,184,108,.18) 0deg 1deg, transparent 1deg 7deg);
-  mask-image: none;
-  box-shadow: inset 0 0 35px rgba(201,164,92,.12);
-}
-.hero-premium-opening .mihrab-inner {
-  border-radius: 0;
-  clip-path: polygon(50% 0, 94% 23%, 94% 100%, 6% 100%, 6% 23%);
-  background:
-    radial-gradient(ellipse at 50% 78%, rgba(202,158,91,.22), transparent 43%),
-    linear-gradient(180deg, #082b22 0%, #0b503c 55%, #06271f 100%);
-}
-.hero-premium-opening .mihrab-inner::after {
-  content: "";
-  position: absolute;
-  inset: 22% 10% 0;
-  opacity: .24;
-  pointer-events: none;
-  background:
-    linear-gradient(to top, #071c17 0 17%, transparent 17%),
-    radial-gradient(ellipse at 50% 78%, #d7b77a 0 1px, transparent 2px),
-    linear-gradient(90deg, transparent 0 14%, #071c17 14% 17%, transparent 17% 83%, #071c17 83% 86%, transparent 86%);
-}
 .hero-premium-opening .hanging-lantern {
   transform-origin: 50% 0;
   animation: dfLanternSway 4.8s ease-in-out infinite;
@@ -1492,11 +1452,6 @@ button,a{touch-action:manipulation}
   to { filter: brightness(1.24); }
 }
 @media (max-width: 800px) {
-  .hero-premium-opening .hero-opening-arch {
-    width: min(72vw, 285px);
-    height: 300px;
-    padding: 10px;
-  }
   .hero-premium-opening .lantern-left { left: 5%; top: -16px; }
   .hero-premium-opening .lantern-right { right: 4%; top: 4px; }
   .hero-premium-opening .lantern-center { top: -24px; }
@@ -1639,76 +1594,504 @@ button,a{touch-action:manipulation}
   .hero-premium-opening .hero-opening-art { min-height: 470px; }
 }
 
-/* Supplied gold-and-emerald mihrab artwork: preserve the entire reference
-   image and use it as the foreground arch, not as the hero background. */
+/* Emerald sanctuary — dimensional lighting around the original rounded
+   mihrab; all artwork, copy and controls stay within the existing hero. */
+.hero.hero-premium-opening {
+  --sanctuary-x: 0px;
+  --sanctuary-y: 0px;
+  --sanctuary-scroll: 0px;
+  --sanctuary-tilt-x: 0deg;
+  --sanctuary-tilt-y: 0deg;
+  overflow: hidden;
+}
+.hero-premium-opening::before { opacity: .083; }
+.hero-premium-opening .calligraphy-wall { opacity: .045; }
+.hero-premium-opening .hero-ornament { opacity: .65; }
+.hero-premium-opening .hero-inner { z-index: 2; }
+.hero-premium-opening .hero-bottom { z-index: 3; }
+
+/* Soft illumination, subsurface shadows, and a restrained atmospheric layer. */
+.sanctuary-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.sanctuary-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 77% 42%, rgba(99, 143, 100, .15), transparent 37%),
+    radial-gradient(ellipse at 60% -8%, rgba(232, 195, 123, .075), transparent 49%),
+    linear-gradient(90deg, rgba(0, 19, 15, .12), transparent 46%),
+    radial-gradient(ellipse at 53% 25%, transparent 45%, rgba(0, 14, 11, .32) 100%);
+}
+.sanctuary-rays {
+  position: absolute;
+  inset: -12% -4% -8%;
+  background:
+    conic-gradient(from 145deg at 82% -3%,
+      transparent 0deg, rgba(238, 205, 144, .025) 5deg,
+      rgba(238, 205, 144, .12) 13deg, transparent 22deg,
+      rgba(238, 205, 144, .075) 31deg, transparent 43deg,
+      rgba(238, 205, 144, .045) 50deg, transparent 63deg),
+    radial-gradient(ellipse at 82% 3%, rgba(247, 209, 140, .105), transparent 48%);
+  mask-image: linear-gradient(to bottom, #000 10%, #0008 57%, transparent 96%);
+  transform: translate3d(calc(var(--sanctuary-x) * -.6), calc(var(--sanctuary-y) * -.5 + var(--sanctuary-scroll) * -.25), 0);
+  transition: transform 1.2s cubic-bezier(.2,.6,.2,1);
+  animation: sanctuary-light-breathe 19s ease-in-out infinite alternate;
+}
+@keyframes sanctuary-light-breathe {
+  0% { opacity: .64; }
+  55% { opacity: .98; }
+  100% { opacity: .77; }
+}
+.sanctuary-dust {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--sanctuary-x) * .45), calc(var(--sanctuary-y) * .55), 0);
+  transition: transform 1.2s cubic-bezier(.2,.6,.2,1);
+  perspective: 850px;
+  perspective-origin: 75% 48%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.sanctuary-dust-foreground {
+  z-index: 3;
+  transform: translate3d(calc(var(--sanctuary-x) * 1.2), calc(var(--sanctuary-y) * .95), 0);
+}
+.sanctuary-dust-foreground i {
+  filter: blur(.35px);
+}
+.sanctuary-dust i {
+  position: absolute;
+  left: var(--dust-x);
+  top: var(--dust-y);
+  width: var(--dust-size);
+  height: var(--dust-size);
+  border-radius: 50%;
+  background: #ddbd7a;
+  box-shadow: 0 0 5px 1px rgba(224, 183, 109, .18);
+  animation: sanctuary-dust-drift var(--dust-duration) var(--dust-delay) ease-in-out infinite;
+  opacity: .35;
+}
+@keyframes sanctuary-dust-drift {
+  0%, 100% { transform: translate3d(0, 0, var(--dust-depth)); opacity: .12; }
+  37% { transform: translate3d(calc(var(--dust-dx) * .45), calc(var(--dust-dy) * .55), calc(var(--dust-depth) + 20px)); opacity: .43; }
+  66% { transform: translate3d(var(--dust-dx), var(--dust-dy), calc(var(--dust-depth) + 42px)); opacity: .68; }
+}
+
+/* A warm reflection on the ground and luminous depth behind the mihrab. */
 .hero-premium-opening .hero-opening-art {
-  min-height: 600px;
+  min-height: 560px;
+  perspective: 1300px;
+  isolation: isolate;
+  transform-style: preserve-3d;
+}
+.hero-premium-opening .hero-opening-art::before { opacity: .18; z-index: 0; }
+.hero-premium-opening .hero-opening-art::after { opacity: .48; z-index: 1; bottom: 0; }
+.sanctuary-pool {
+  position: absolute;
+  z-index: 0;
+  inset: 2% -5% -2%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(196, 159, 89, .12) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 60%, rgba(5, 19, 15, .48) 16%, transparent 71%);
+  animation: sanctuary-light-breathe 18s -8s ease-in-out infinite alternate;
+}
+.sanctuary-floor {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  bottom: 1%;
+  left: 2%;
+  width: 96%;
+  height: 21%;
+  transform: perspective(480px) rotateX(53deg);
+  background: radial-gradient(ellipse at 50% 52%, rgba(193, 145, 70, .21) 0%, rgba(24, 82, 58, .24) 30%, transparent 68%);
+  mask-image: radial-gradient(ellipse at center, #000 25%, transparent 77%);
+}
+
+/* Geometry, dimensions and rounded molding come from the original mihrab.
+   Parallax lives on its parent so the original opening/reveal is independent. */
+.sanctuary-mihrab-depth {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
+  perspective: 1100px;
+  transform: translate3d(var(--sanctuary-x), calc(var(--sanctuary-y) + var(--sanctuary-scroll)), 0)
+    rotateX(var(--sanctuary-tilt-x)) rotateY(var(--sanctuary-tilt-y));
+  transition: transform 1.15s cubic-bezier(.19,.63,.26,1);
 }
 .hero-premium-opening .hero-opening-arch {
-  width: min(330px, 88%);
-  height: auto;
-  aspect-ratio: 640 / 1142;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: url('/images/darul-furqan-gold-mihrab.webp') center / contain no-repeat;
-  box-shadow: 0 24px 65px rgba(0, 0, 0, .42);
-  clip-path: none;
+  z-index: 1;
+  box-shadow:
+    0 0 0 2px #062019,
+    0 0 0 7px #c9a45c35,
+    0 0 0 9px #c6a66b70,
+    -8px 10px 0 -2px #081e16,
+    0 28px 50px rgba(0, 10, 6, .64),
+    0 0 65px rgba(159, 120, 53, .13),
+    inset 0 0 26px #d4b66b25;
+  /* Keep the original rounded silhouette, not the previous pointed image. */
+  animation: sanctuary-arch-reveal 1.2s .2s both cubic-bezier(.18,.72,.22,1);
 }
-.hero-premium-opening .hero-opening-arch::before,
-.hero-premium-opening .hero-opening-arch::after,
-.hero-premium-opening .hero-opening-arch .mihrab-inner::before,
-.hero-premium-opening .hero-opening-arch .mihrab-inner::after {
-  content: none;
+@keyframes sanctuary-arch-reveal {
+  from { opacity: 0; transform: translateY(15px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .hero-premium-opening .hero-opening-arch .mihrab-inner {
-  position: absolute;
-  inset: 24% 18% 26%;
-  height: auto;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  clip-path: none;
-  box-shadow: none;
-  transform: none;
+  padding: 30px 22px 96px;
+  background:
+    radial-gradient(ellipse at 49% 25%, rgba(200, 184, 105, .12), transparent 43%),
+    radial-gradient(ellipse at 50% 30%, #1a7155 0%, #0b4938 38%, #06291f 78%, #031c16 100%);
+  box-shadow:
+    inset 0 0 0 5px #d5b66d18, inset 0 0 0 8px #d5b66d35,
+    inset 0 0 45px #020f0b80, inset 7px 8px 20px rgba(0, 15, 9, .5);
 }
-.hero-premium-opening .hero-opening-arch .mihrab-arabic {
-  font-size: clamp(31px, 3.1vw, 47px);
-  margin: 14px 0 4px;
-  text-shadow: 0 2px 8px #001a12, 0 0 20px #001a12;
-}
-.hero-premium-opening .hero-opening-arch .mihrab-label {
-  font-size: 8px;
-  letter-spacing: .11em;
-  line-height: 1.5;
-  text-shadow: 0 2px 5px #001a12;
+.hero-premium-opening .hero-opening-arch .mihrab-inner > * {
+  top: -14px;
 }
 .hero-premium-opening .hero-opening-arch .mihrab-small {
-  font-size: 18px;
-  margin-top: 12px;
+  margin-top: 14px;
   padding-top: 8px;
-  text-shadow: 0 2px 5px #001a12;
 }
-.hero-premium-opening .hero-opening-art .quran-opening {
-  bottom: 0;
-  width: min(86%, 410px);
+/* The specular light travels around the solid gold border, never over the text. */
+@property --sanctuary-trace-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
+.sanctuary-arch-trace {
+  position: absolute;
+  z-index: 2;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 3px;
+  transform: translateZ(19px);
+  background: conic-gradient(from var(--sanctuary-trace-angle),
+    transparent 5%, rgba(240, 205, 133, .09) 42%, rgba(242, 212, 151, .65) 46%,
+    rgba(248, 223, 178, .76) 48%, rgba(240, 205, 133, .08) 53%, transparent 58%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: .82;
+  animation: sanctuary-trace 23s linear infinite;
+}
+@keyframes sanctuary-trace { to { --sanctuary-trace-angle: 360deg; } }
+
+/* Warm antique-brass lanterns. Independent pendulums and glass light falloff
+   use a handful of composited elements instead of 3D models or a canvas. */
+.hero-premium-opening .hanging-lantern {
+  --lantern-scale: 1;
+  --lantern-chain: 70px;
+  --lantern-period: 8.3s;
+  --lantern-delay: -1.2s;
+  --lantern-glow-delay: -1.4s;
+  width: 42px;
+  z-index: 5;
+  color: #bd9657;
+  transform: scale(var(--lantern-scale));
+  transform-origin: 50% 0;
+  animation: sanctuary-lantern-swing var(--lantern-period) var(--lantern-delay) ease-in-out infinite;
+  filter: drop-shadow(0 8px 9px rgba(0, 12, 8, .48));
+  pointer-events: none;
+}
+.hero-premium-opening .hanging-lantern i {
+  width: 3px;
+  height: var(--lantern-chain);
+  background:
+    repeating-linear-gradient(180deg, #b5955d 0 2px, #4e3a24 2px 4px, #dec180 4px 5px, #6f532d 5px 7px);
+  border-left: 1px solid rgba(226, 195, 123, .4);
+  border-radius: 2px;
+}
+.hero-premium-opening .hanging-lantern b {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 74px;
+  font-size: 0;
+  line-height: 1;
+  color: inherit;
+  isolation: isolate;
+  text-shadow: none;
+  animation: none;
+}
+.hero-premium-opening .hanging-lantern b::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 158px;
+  height: 158px;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(239, 185, 92, .26), rgba(213, 153, 66, .095) 27%, transparent 67%);
+  opacity: .68;
+  animation: sanctuary-lantern-flicker 5.9s var(--lantern-glow-delay) ease-in-out infinite;
+}
+.hero-premium-opening .lantern-crown {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 40px;
+  height: 22px;
+  background:
+    repeating-linear-gradient(106deg, transparent 0 7px, rgba(51, 32, 12, .48) 7px 9px, transparent 9px 14px),
+    linear-gradient(100deg, #60401d, #c8a05e 20%, #e9cb90 45%, #907044 61%, #d7b279 76%, #64461f);
+  clip-path: polygon(50% 0, 62% 20%, 65% 36%, 79% 48%, 94% 74%, 100% 90%, 100% 100%, 0 100%, 0 90%, 6% 74%, 21% 48%, 35% 36%, 38% 20%);
+}
+.hero-premium-opening .lantern-window {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 21px;
+  height: 39px;
+  border: 2px solid #9d743c;
+  border-top: 2px solid #e1bb7d;
+  border-bottom: 2px solid #b99251;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg,
+      rgba(64, 37, 17, .72) 0%, rgba(201, 152, 75, .18) 11%, transparent 27%,
+      #8d622f 29%, #e1b674 32%, #926a37 35%, transparent 37%,
+      transparent 63%, #8d622f 65%, #d8ae6b 68%, #91652f 71%, transparent 73%,
+      rgba(194, 138, 64, .15) 88%, rgba(60, 36, 18, .68) 100%),
+    radial-gradient(ellipse at 50% 75%, #ffdfa2 0%, #db9e4e 24%, rgba(120, 68, 28, .74) 65%, #563819 100%);
+  box-shadow: inset 0 0 8px rgba(88, 42, 13, .66);
+}
+.hero-premium-opening .lantern-window::before {
+  content: "";
+  position: absolute;
+  inset: 1px 2px;
+  border: 1px solid rgba(234, 193, 124, .58);
+  border-radius: 45% 45% 2px 2px;
+  box-shadow: inset 0 0 6px rgba(241, 187, 98, .22);
+}
+.hero-premium-opening .lantern-window::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 13px;
+  left: calc(50% - 3px);
+  bottom: 4px;
+  border-radius: 75% 35% 70% 55%;
+  transform: rotate(5deg);
+  background: radial-gradient(ellipse at 50% 75%, #fff4cb 0%, #fbd68e 45%, #e6a752 75%);
+  box-shadow: 0 0 9px 2px rgba(255, 211, 130, .52);
+  animation: sanctuary-lantern-flicker 4.8s var(--lantern-glow-delay) ease-in-out infinite;
+}
+.hero-premium-opening .lantern-base {
+  position: absolute;
+  top: 59px;
+  left: 2px;
+  width: 38px;
+  height: 14px;
+  background:
+    linear-gradient(180deg, #e1c18b 0 11%, #785229 13% 24%, transparent 26%),
+    linear-gradient(100deg, #6b471f, #c49c59 23%, #e3c68a 46%, #96703d 61%, #c9aa68 78%, #62421f);
+  clip-path: polygon(0 0, 100% 0, 93% 29%, 78% 60%, 58% 76%, 50% 100%, 42% 76%, 22% 60%, 7% 29%);
+}
+.hero-premium-opening .lantern-left {
+  left: 6%;
+  top: -14px;
+  --lantern-scale: .98;
+  --lantern-chain: 85px;
+  --lantern-period: 8.7s;
+  --lantern-delay: -1.1s;
+  --lantern-glow-delay: -2.8s;
+}
+.hero-premium-opening .lantern-right {
+  right: 5%;
+  top: 10px;
+  --lantern-scale: .84;
+  --lantern-chain: 105px;
+  --lantern-period: 10.8s;
+  --lantern-delay: -5.2s;
+  --lantern-glow-delay: -1.7s;
+}
+.hero-premium-opening .lantern-center {
+  left: calc(50% - 21px);
+  top: -31px;
+  --lantern-scale: .74;
+  --lantern-chain: 56px;
+  --lantern-period: 9.9s;
+  --lantern-delay: -3.6s;
+  --lantern-glow-delay: -.4s;
+}
+.hero-premium-opening .lantern-mid-left {
+  left: 20%;
+  top: 55px;
+  --lantern-scale: .64;
+  --lantern-chain: 112px;
+  --lantern-period: 11.2s;
+  --lantern-delay: -6.7s;
+  --lantern-glow-delay: -4.4s;
+}
+.hero-premium-opening .lantern-mid-right {
+  right: 20%;
+  top: 63px;
+  --lantern-scale: .61;
+  --lantern-chain: 124px;
+  --lantern-period: 10.4s;
+  --lantern-delay: -2.2s;
+  --lantern-glow-delay: -3.6s;
+}
+@keyframes sanctuary-lantern-swing {
+  0%, 100% { rotate: -2.05deg; }
+  50% { rotate: 2.05deg; }
+}
+@keyframes sanctuary-lantern-flicker {
+  0%, 100% { opacity: .68; }
+  22% { opacity: .8; }
+  48% { opacity: .59; }
+  72% { opacity: .76; }
+}
+
+/* The existing Quran and rehal are retained, with a subtler pool of light
+   and layered wood edges. Page turns remain interactive and deliberate. */
+.hero-premium-opening .quran-opening {
+  z-index: 6;
+  bottom: -9px;
+  width: min(94%, 440px);
+  filter: drop-shadow(0 17px 18px rgba(0, 13, 8, .75));
+}
+.hero-premium-opening .quran-glow {
+  inset: 7% 6% 8%;
+  background: radial-gradient(ellipse at 50% 54%, rgba(235, 195, 122, .28), rgba(174, 132, 61, .12) 43%, transparent 70%);
+  filter: blur(15px);
+  pointer-events: none;
+}
+.hero-premium-opening .quran-book {
+  filter: drop-shadow(0 11px 8px rgba(0, 11, 7, .7));
+}
+.hero-premium-opening .quran-pages {
+  background: radial-gradient(ellipse at 50% 58%, #fffbed 0%, #f3e5c8 78%, #d9bf8c 100%);
+  box-shadow: inset 0 0 0 3px #fff7e5, inset 0 0 0 4px #c9a45c88, inset 0 0 21px #86613235, 0 4px 6px #30200d35;
+}
+.hero-premium-opening .quran-stand i,
+.hero-premium-opening .quran-stand b {
+  height: 13px;
+  background:
+    repeating-linear-gradient(177deg, transparent 0 2px, rgba(60, 31, 12, .26) 2px 3px, transparent 3px 6px),
+    linear-gradient(90deg, #592d14, #bf8c43 20%, #90602c 52%, #5d3016 92%);
+  border: 1px solid #c29a57;
+  box-shadow: 0 5px 2px #24150e, inset 0 1px 1px rgba(237, 194, 118, .6);
+  border-radius: 2px;
+}
+.hero-premium-opening .quran-stand em {
+  width: 12px;
+  border: 1px solid #9c6f32;
+  background: linear-gradient(90deg, #492610, #ac7837 46%, #5b3319);
+  box-shadow: 2px 3px 4px #0005;
+}
+.hero-premium-opening .quran-page-turn {
+  animation-duration: 1.15s;
+}
+.hero-premium-opening .art-seal {
+  z-index: 5;
+  right: 0;
+  bottom: 204px;
+  width: 66px;
+  height: 66px;
+}
+
+/* Mobile uses the same rounded shape, copy and five lanterns with smaller
+   glow layers, fewer particles and no pointer/scroll camera transform. */
 @media (max-width: 800px) {
-  .hero-premium-opening .hero-opening-art { min-height: 480px; }
-  .hero-premium-opening .hero-opening-arch { width: min(72vw, 260px); }
-  .hero-premium-opening .hero-opening-arch .mihrab-inner { inset: 22% 16% 28%; }
+  .sanctuary-vignette {
+    background: linear-gradient(180deg, rgba(0, 21, 16, .2), transparent 46%, rgba(0, 19, 14, .28)),
+      radial-gradient(ellipse at 50% 72%, rgba(184, 151, 83, .085), transparent 48%);
+  }
+  .sanctuary-rays {
+    inset: 35% -18% 0;
+    background: conic-gradient(from 150deg at 50% -2%, transparent 0deg, rgba(226, 189, 117, .08) 12deg, transparent 26deg, rgba(226, 189, 117, .055) 45deg, transparent 62deg);
+  }
+  .sanctuary-dust i:nth-child(n+7) { display: none; }
+  .sanctuary-dust-foreground i:nth-child(n+4) { display: none; }
+  .sanctuary-dust { perspective: 650px; perspective-origin: 50% 70%; }
+  .sanctuary-dust i { left: calc(var(--dust-x) * 1.8 - 84%); top: calc(var(--dust-y) * .55 + 41%); }
+  .hero-premium-opening .hero-opening-art {
+    min-height: 500px;
+    perspective: 800px;
+  }
+  .sanctuary-mihrab-depth { transform: none; transition: none; }
+  .hero-premium-opening .hero-opening-arch {
+    width: min(78%, 338px);
+    height: auto;
+    aspect-ratio: 365 / 440;
+    box-shadow: 0 0 0 2px #071d17, 0 0 0 5px #c9a45c2c, 0 0 0 7px #d7b76d55, 0 18px 35px #0008;
+  }
+  .hero-premium-opening .hero-opening-arch .mihrab-inner { padding: 10px 12px 65px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-inner > * { top: 0; }
+  .hero-premium-opening .hero-opening-arch .mihrab-star { width: 34px; height: 34px; font-size: 19px; }
   .hero-premium-opening .hero-opening-arch .mihrab-arabic {
-    font-size: clamp(28px, 7.8vw, 37px);
-    margin: 10px 0 2px;
+    font-size: clamp(25px, 7.6vw, 42px);
+    white-space: nowrap;
+    margin: 12px 0 4px;
   }
-  .hero-premium-opening .hero-opening-arch .mihrab-star {
-    width: 32px;
-    height: 32px;
-    font-size: 19px;
+  .hero-premium-opening .hero-opening-arch .mihrab-rule { width: 80px; margin: 8px 0; }
+  .hero-premium-opening .hero-opening-arch .mihrab-label { font-size: 7px; letter-spacing: .12em; white-space: nowrap; }
+  .hero-premium-opening .hero-opening-arch .mihrab-small { font-size: 16px; margin-top: 9px; padding-top: 5px; }
+  .sanctuary-arch-trace { animation-duration: 32s; opacity: .55; }
+  .hero-premium-opening .hanging-lantern b::before { width: 116px; height: 116px; }
+  .hero-premium-opening .lantern-left { left: 3%; top: -10px; --lantern-chain: 69px; --lantern-scale: .72; }
+  .hero-premium-opening .lantern-right { right: 2%; top: 13px; --lantern-chain: 84px; --lantern-scale: .67; }
+  .hero-premium-opening .lantern-center { top: -23px; --lantern-chain: 43px; --lantern-scale: .62; }
+  .hero-premium-opening .lantern-mid-left { left: 15%; top: 34px; --lantern-chain: 86px; --lantern-scale: .51; }
+  .hero-premium-opening .lantern-mid-right { right: 14%; top: 44px; --lantern-chain: 91px; --lantern-scale: .49; }
+  .hero-premium-opening .quran-opening { width: min(92%, 350px); bottom: -4px; }
+  .hero-premium-opening .art-seal { width: 54px; height: 54px; bottom: 177px; right: 0; }
+  .hero-premium-opening .art-seal strong { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .hero-premium-opening .hero-opening-art { min-height: 445px; }
+  .hero-premium-opening .hero-opening-arch { width: min(80%, 280px); }
+  .hero-premium-opening .hero-opening-arch .mihrab-inner { padding: 7px 9px 48px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-star { width: 30px; height: 30px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-arabic { margin: 7px 0 3px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-small { margin-top: 6px; font-size: 14px; }
+  .hero-premium-opening .hero-opening-arch .mihrab-rule { margin: 6px 0; }
+  .hero-premium-opening .art-seal { width: 46px; height: 46px; bottom: 152px; }
+  .hero-premium-opening .art-seal span { font-size: 6px; }
+  .hero-premium-opening .art-seal strong { font-size: 12px; }
+}
+.hero-premium-opening[data-sanctuary-visible="false"] .sanctuary-rays,
+.hero-premium-opening[data-sanctuary-visible="false"] .sanctuary-dust i,
+.hero-premium-opening[data-sanctuary-visible="false"] .sanctuary-pool,
+.hero-premium-opening[data-sanctuary-visible="false"] .sanctuary-arch-trace,
+.hero-premium-opening[data-sanctuary-visible="false"] .hanging-lantern,
+.hero-premium-opening[data-sanctuary-visible="false"] .hanging-lantern b::before,
+.hero-premium-opening[data-sanctuary-visible="false"] .lantern-window::after {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-premium-opening .sanctuary-rays,
+  .hero-premium-opening .sanctuary-dust,
+  .hero-premium-opening .sanctuary-pool,
+  .hero-premium-opening .sanctuary-arch-trace,
+  .hero-premium-opening .sanctuary-mihrab-depth,
+  .hero-premium-opening .sanctuary-dust i,
+  .hero-premium-opening .hanging-lantern,
+  .hero-premium-opening .hanging-lantern b::before,
+  .hero-premium-opening .lantern-window::after,
+  .hero-premium-opening .quran-page-turn {
+    animation: none !important;
+    transition: none !important;
   }
-  .hero-premium-opening .hero-opening-arch .mihrab-rule { margin: 8px; width: 80px; }
-  .hero-premium-opening .hero-opening-arch .mihrab-label { font-size: 7px; }
-  .hero-premium-opening .hero-opening-arch .mihrab-small { font-size: 15px; margin-top: 8px; }
-  .hero-premium-opening .hero-opening-art .quran-opening { width: min(90%, 340px); }
+  .hero-premium-opening .sanctuary-mihrab-depth,
+  .hero-premium-opening .sanctuary-rays,
+  .hero-premium-opening .sanctuary-dust { transform: none !important; }
+  .hero-premium-opening .hanging-lantern { transform: scale(var(--lantern-scale)) !important; }
+  .hero-premium-opening .sanctuary-rays { opacity: .68; }
+  .hero-premium-opening .sanctuary-arch-trace { opacity: .48; }
+  .hero-premium-opening .sanctuary-dust i { opacity: .23; }
 }

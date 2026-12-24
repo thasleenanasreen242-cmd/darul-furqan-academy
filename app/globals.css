@@ -3884,3 +3884,38 @@ button,a{touch-action:manipulation}
   .footer .footergrid { grid-template-columns:minmax(0,1fr) !important; gap:26px; }
   .footer-nav-list a { min-height:36px; padding-block:7px; }
 }
+
+/* Persistent access to academy enquiries, clear of the floating back control. */
+.academy-whatsapp-float {
+  position:fixed;
+  left:max(24px, env(safe-area-inset-left) + 12px);
+  bottom:max(24px, env(safe-area-inset-bottom) + 12px);
+  z-index:71;
+  display:grid;
+  place-items:center;
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  border:1px solid #d8bd7b;
+  background:#128c4b;
+  color:#fff;
+  box-shadow:0 5px 18px #021b1566, inset 0 0 0 3px #ffffff12;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.academy-whatsapp-float svg { width:31px; height:31px; }
+.academy-whatsapp-float:hover { background:#0b7440; transform:translateY(-3px); box-shadow:0 8px 22px #021b1590; }
+.academy-whatsapp-float:focus-visible { outline:2px solid #e7c77d; outline-offset:4px; }
+@media (max-width:800px) {
+  .academy-whatsapp-float {
+    left:max(12px, env(safe-area-inset-left) + 8px);
+    bottom:max(18px, env(safe-area-inset-bottom) + 8px);
+    width:50px;
+    height:50px;
+  }
+  .academy-whatsapp-float svg { width:29px; height:29px; }
+  body:has(.academy-back-wrap) .academy-whatsapp-float { bottom:max(73px, env(safe-area-inset-bottom) + 55px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .academy-whatsapp-float { transition:none; }
+  .academy-whatsapp-float:hover { transform:none; }
+}

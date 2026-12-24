@@ -2095,3 +2095,59 @@ button,a{touch-action:manipulation}
   .hero-premium-opening .sanctuary-arch-trace { opacity: .48; }
   .hero-premium-opening .sanctuary-dust i { opacity: .23; }
 }
+
+/* An overhead row of pendant brass lamps, suspended from the hero ceiling.
+   The existing five mihrab lanterns remain unchanged. */
+.hero-premium-opening .hero-ceiling-lamps {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 116px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 6% 8%, rgba(228, 179, 96, .12), transparent 15%),
+    radial-gradient(ellipse at 50% 5%, rgba(228, 179, 96, .085), transparent 14%),
+    radial-gradient(ellipse at 94% 8%, rgba(228, 179, 96, .12), transparent 15%);
+}
+.hero-premium-opening .hero-ceiling-lamps .ceiling-lamp {
+  top: 0;
+  filter: drop-shadow(0 7px 11px rgba(0, 15, 11, .48));
+}
+.hero-premium-opening .hero-ceiling-lamps .ceiling-lamp-left {
+  left: calc(6% - 21px);
+  --lantern-scale: .72;
+  --lantern-chain: 39px;
+  --lantern-period: 10.5s;
+  --lantern-delay: -2.7s;
+  --lantern-glow-delay: -1.2s;
+}
+.hero-premium-opening .hero-ceiling-lamps .ceiling-lamp-center {
+  left: calc(50% - 21px);
+  --lantern-scale: .68;
+  --lantern-chain: 20px;
+  --lantern-period: 9.8s;
+  --lantern-delay: -5.4s;
+  --lantern-glow-delay: -3.2s;
+}
+.hero-premium-opening .hero-ceiling-lamps .ceiling-lamp-right {
+  right: calc(6% - 21px);
+  --lantern-scale: .66;
+  --lantern-chain: 53px;
+  --lantern-period: 11.8s;
+  --lantern-delay: -4.2s;
+  --lantern-glow-delay: -2.5s;
+}
+.hero-premium-opening .hero-ceiling-lamps .ceiling-lamp b::before {
+  width: 190px;
+  height: 162px;
+}
+@media (max-width: 800px) {
+  .hero-premium-opening .hero-inner { padding-top: 78px; }
+  .hero-premium-opening .hero-ceiling-lamps { height: 82px; }
+  .hero-premium-opening .hero-ceiling-lamps .ceiling-lamp-left { left: calc(9% - 21px); --lantern-scale: .54; --lantern-chain: 32px; }
+  .hero-premium-opening .hero-ceiling-lamps .ceiling-lamp-center { --lantern-scale: .53; --lantern-chain: 15px; }
+  .hero-premium-opening .hero-ceiling-lamps .ceiling-lamp-right { right: calc(9% - 21px); --lantern-scale: .52; --lantern-chain: 45px; }
+  .hero-premium-opening .hero-ceiling-lamps .ceiling-lamp b::before { width: 135px; height: 116px; }
+}

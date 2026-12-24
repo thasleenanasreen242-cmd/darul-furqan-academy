@@ -3333,10 +3333,34 @@ button,a{touch-action:manipulation}
 .academy-inner-page.page-about .page-hero {
   background: radial-gradient(ellipse at 80% 40%,#1f654d88,transparent 49%),linear-gradient(112deg,#042820,#104b39 60%,#062d25) !important;
 }
-.page-about .page-hero-plaque { min-height: 207px; border-radius: 50% 50% 4px 4px; }
-.page-about .page-hero-motif span:nth-child(1) { inset: -5px 12px 0; border-radius: 50% 50% 4px 4px; transform:none; border-color:#d7ba7960; }
-.page-about .page-hero-motif span:nth-child(2) { inset: -11px 4px -7px; border-radius: 50% 50% 4px 4px; transform:none; }
-.page-about .page-hero-motif span:nth-child(3) { inset:26% 0 0; border-radius: 50%; transform:rotate(-35deg); border-color:#c9a45c20; }
+.page-about .page-hero-plaque {
+  min-height: 176px;
+  border-radius: 0;
+  border: 1px solid #c9a45cb8;
+  box-shadow: 0 15px 32px #031c154d, inset 0 0 0 5px #c9a45c0c;
+  background:
+    radial-gradient(ellipse at 50% 43%,#185943,#082f25 85%);
+}
+.page-about .page-hero-plaque::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  border: 1px solid #c9a45c3d;
+  background:
+    linear-gradient(#e1c382,#e1c382) left top / 23px 1px,
+    linear-gradient(#e1c382,#e1c382) left top / 1px 23px,
+    linear-gradient(#e1c382,#e1c382) right top / 23px 1px,
+    linear-gradient(#e1c382,#e1c382) right top / 1px 23px,
+    linear-gradient(#e1c382,#e1c382) left bottom / 23px 1px,
+    linear-gradient(#e1c382,#e1c382) left bottom / 1px 23px,
+    linear-gradient(#e1c382,#e1c382) right bottom / 23px 1px,
+    linear-gradient(#e1c382,#e1c382) right bottom / 1px 23px;
+  background-repeat: no-repeat;
+}
+.page-about .page-hero-motif span:nth-child(1) { inset: 7px 15px; border-radius:0; transform:none; border-color:#c9a45c50; }
+.page-about .page-hero-motif span:nth-child(2) { inset: 1px 22px; border-radius:0; transform:none; border-color:#c9a45c3d; }
+.page-about .page-hero-motif span:nth-child(3) { inset:28px 0; border-radius:0; transform:none; border-block:0; border-color:#c9a45c25; }
 .academy-inner-page.page-about .page-section,
 .academy-inner-page.page-admissions .page-section,
 .academy-inner-page.page-gallery .page-section,
@@ -3440,14 +3464,42 @@ button,a{touch-action:manipulation}
 .page-programmes .programme-note li { break-inside:avoid; }
 .page-programmes .programme-note li::marker { color:#dbbc75; }
 
-/* Admissions: a gateway and an ordered journey next to the enquiry form. */
+/* Admissions: an octagonal illuminated inscription and ordered journey. */
 .academy-inner-page.page-admissions .page-hero {
   background:radial-gradient(ellipse at 76% 54%,#c9a45c1f,transparent 48%),linear-gradient(110deg,#073b2d,#0b4937 58%,#052b23) !important;
 }
-.page-admissions .page-hero-plaque { min-height:205px; width:min(100%,300px); border-radius:48% 48% 3px 3px; border:2px solid #d1b06c; box-shadow:0 0 0 6px #d1b06c22,0 0 0 7px #d1b06c66,inset 0 0 0 5px #c9a45c20,0 15px 40px #031b15aa; }
-.page-admissions .page-hero-motif span:nth-child(1) { inset:0 11% 0; transform:none; border-radius:50% 50% 0 0; }
-.page-admissions .page-hero-motif span:nth-child(2) { inset:10% 0 0; transform:none; border:0; border-bottom:1px solid #bfa05b80; }
-.page-admissions .page-hero-motif span:nth-child(3) { inset:7% 7% 0; transform:none; border-radius:50% 50% 0 0; }
+.page-admissions .page-hero-plaque {
+  --inscription-octagon: polygon(9% 0,91% 0,100% 18%,100% 82%,91% 100%,9% 100%,0 82%,0 18%);
+  min-height: 172px;
+  width: min(100%,350px);
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--inscription-octagon);
+  background: linear-gradient(145deg,#e7ce91,#9c7739 43%,#d9b778 76%,#a68245);
+  box-shadow: none;
+  isolation: isolate;
+}
+.page-admissions .page-hero-plaque::before,
+.page-admissions .page-hero-plaque::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: var(--inscription-octagon);
+}
+.page-admissions .page-hero-plaque::before {
+  inset: 1.5px;
+  background: #093a2d;
+}
+.page-admissions .page-hero-plaque::after {
+  inset: 7px;
+  background:
+    radial-gradient(ellipse at 50% 40%,#21654d,#09352a 72%);
+  box-shadow: inset 0 0 0 1px #c9a45c60;
+}
+.page-admissions .page-hero-motif span:nth-child(1) { inset:12px 12%; border-radius:0; transform:rotate(45deg) scale(.74); border-color:#dbbc7555; }
+.page-admissions .page-hero-motif span:nth-child(2) { inset:22px 7%; border-radius:0; transform:rotate(-45deg) scale(.74); border-color:#dbbc7544; }
+.page-admissions .page-hero-motif span:nth-child(3) { inset:42px 0; transform:none; border-radius:0; border-inline:0; border-color:#d5b46e42; }
 .page-admissions .admission-page-grid { grid-template-columns:minmax(0,1fr) minmax(0,.94fr); gap:clamp(25px,5vw,60px); }
 .page-admissions .admission-page-grid .content-narrow { width:100%; }
 .page-admissions .admission-page-grid .content-narrow > h2 { margin-top:0; }
@@ -3689,7 +3741,7 @@ button,a{touch-action:manipulation}
   .page-hero-visual { max-width:330px; min-height:145px; width:100%; }
   .page-hero-plaque { min-height:115px; padding:18px 11px; width:min(100%,290px); }
   .page-hero-plaque .page-hero-arabic { font-size:clamp(21px,5.8vw,28px); margin:6px 0; }
-  .page-about .page-hero-plaque,.page-admissions .page-hero-plaque { min-height:140px; }
+  .page-about .page-hero-plaque,.page-admissions .page-hero-plaque { min-height:125px; }
   .page-programmes .page-hero-plaque,.page-management .page-hero-plaque,.page-gallery .page-hero-plaque { min-height:125px; }
   .page-faculty .page-hero-plaque { min-height:108px; }
   .page-faculty .page-hero-motif span { width:100px; height:100px; }

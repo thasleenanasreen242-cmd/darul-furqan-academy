@@ -1570,15 +1570,12 @@ button,a{touch-action:manipulation}
 }
 
 
-/* Use the approved emerald light artwork as the full hero background,
-   while restoring the earlier standalone mihrab arch in the foreground. */
+/* Smooth emerald sanctuary wall; keep the architectural artwork and
+   cinematic lighting layers independent of the mismatched image texture. */
 .hero.hero-premium-opening {
-  background-image:
-    linear-gradient(90deg, rgba(2,31,24,.78) 0%, rgba(2,31,24,.60) 48%, rgba(2,31,24,.50) 100%),
-    url('/images/darul-furqan-arch-reference.webp');
-  background-size: cover;
-  background-position: center 42%;
-  background-repeat: no-repeat;
+  background:
+    radial-gradient(ellipse at 76% 36%, #185a43 0%, transparent 57%),
+    linear-gradient(115deg, #06271f 0%, #0c3e30 54%, #092d24 100%);
 }
 .hero-premium-opening .hero-opening-art {
   position: relative;
@@ -1590,7 +1587,6 @@ button,a{touch-action:manipulation}
   z-index: 1;
 }
 @media (max-width: 800px) {
-  .hero.hero-premium-opening { background-position: center 38%; }
   .hero-premium-opening .hero-opening-art { min-height: 470px; }
 }
 
@@ -1604,8 +1600,8 @@ button,a{touch-action:manipulation}
   --sanctuary-tilt-y: 0deg;
   overflow: hidden;
 }
-.hero-premium-opening::before { opacity: .083; }
-.hero-premium-opening .calligraphy-wall { opacity: .045; }
+.hero-premium-opening::before { content: none; }
+.hero-premium-opening .calligraphy-wall { display: none; }
 .hero-premium-opening .hero-ornament { opacity: .65; }
 .hero-premium-opening .hero-inner { z-index: 2; }
 .hero-premium-opening .hero-bottom { z-index: 3; }

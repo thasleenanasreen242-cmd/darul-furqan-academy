@@ -2859,3 +2859,30 @@ button,a{touch-action:manipulation}
   .hero-premium-opening .hero-opening-arch .mihrab-inner { padding: 7px 9px 42px; }
   .hero-premium-opening .hero-opening-arch .mihrab-wordmark { height: clamp(93px,29vw,120px); }
 }
+
+/* The approved gold calligraphic artwork is the academy's brand emblem.
+   Retain the existing English lockup and header/navigation geometry. */
+.brandmark.brandmark-image {
+  width: 57px;
+  height: 64px;
+  padding: 5px 6px;
+  border-radius: 28px 28px 5px 5px;
+  background: radial-gradient(ellipse at 50% 32%,#115942,#03271f 78%);
+  border: 1px solid #c9a45c;
+  box-shadow: inset 0 0 0 2px rgba(7,63,50,.85), inset 0 0 0 3px rgba(201,164,92,.28);
+  overflow: hidden;
+}
+.brandmark.brandmark-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.22));
+}
+@media (max-width: 800px) {
+  .brandmark.brandmark-image { width: 44px; height: 51px; padding: 4px; border-radius: 22px 22px 4px 4px; }
+}
+@media (max-width: 420px) {
+  .brandmark.brandmark-image { width: 40px; height: 47px; padding: 3px; border-radius: 20px 20px 4px 4px; }
+}

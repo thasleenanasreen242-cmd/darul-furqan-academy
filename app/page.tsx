@@ -12,7 +12,7 @@ export const metadata = createPageMetadata({"title":"Hifz & Tajweed Academy in K
 const whatsapp = "https://wa.me/919946878029?text=" + encodeURIComponent("Assalamu Alaikum. I would like to know more about Darul Furqan Hifz and Thajveed Academy.");
 
 function Brand() {
-  return <a className="brand" href="#home" aria-label="Darul Furqan home"><span className="brandmark" aria-hidden="true"><span className="brandcalligraphy" lang="ar" dir="rtl"><small>دار</small>الفرقان</span></span><span className="brandname">Darul Furqan<small>Hifz &amp; Thajveed Academy</small></span></a>;
+  return <a className="brand" href="#home" aria-label="Darul Furqan home"><span className="brandmark brandmark-image" aria-hidden="true"><img src="/images/darul-furqan-brand-logo.webp" alt="" width={240} height={300} decoding="async"/></span><span className="brandname">Darul Furqan<small>Hifz &amp; Thajveed Academy</small></span></a>;
 }
 
 export default function Home() {

@@ -2327,59 +2327,64 @@ button,a{touch-action:manipulation}
   }
 }
 
-/* Darul Furqan — contemporary editorial bento and faculty directory.
-   Clean panel geometry and purpose-built graphic marks replace ornamental
-   arches and classic plaques. Only the six homepage cards use these styles. */
-.programmes-section::before { display: none; }
-.programmes-section .cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-  grid-template-rows: auto auto;
-  gap: 14px;
-  align-items: stretch;
+/* Dimensional academy cards. A stable perspective wrapper receives pointer
+   input, while the card surface and its ornament move independently. */
+.programmes-section .cards,
+.faculty-section .people {
+  gap: clamp(18px, 2.15vw, 28px);
 }
 .glow-card-shell {
-  --card-light-x: 72%;
-  --card-light-y: 15%;
+  --card-light-x: 23%;
+  --card-light-y: 14%;
   --card-tilt-x: 0deg;
   --card-tilt-y: 0deg;
   --card-lift: 0px;
   min-width: 0;
+  height: 100%;
   position: relative;
-  perspective: 1150px;
+  perspective: 950px;
   z-index: 0;
 }
 .glow-card-shell[data-glow-active="true"] {
-  --card-lift: -4px;
+  --card-lift: -7px;
   z-index: 2;
 }
-.programmes-section .glow-card-shell:first-child { grid-row: span 2; }
 .glow-card-shell .glow-card {
-  --card-edge: rgba(31, 90, 63, .15);
-  --card-light: rgba(130, 187, 143, .19);
-  --card-halo: rgba(29, 99, 65, .13);
-  --card-border-hot: rgba(83, 149, 102, .73);
+  --card-edge: rgba(176, 137, 66, .39);
+  --card-shine: rgba(239, 210, 142, .38);
+  --card-halo: rgba(194, 147, 60, .17);
+  --card-border-hot: rgba(216, 169, 82, .9);
   position: relative;
   min-width: 0;
   height: 100%;
   overflow: visible;
-  border-radius: 5px;
+  border-radius: 17px;
   border: 1px solid var(--card-edge);
-  background: #fdfcf7;
-  box-shadow: 0 3px 10px rgba(14, 51, 33, .05), 0 13px 24px rgba(18, 50, 33, .045);
+  padding: 29px 28px 26px;
+  background:
+    radial-gradient(ellipse at 13% 4%, #fffef9 0%, transparent 66%),
+    linear-gradient(140deg, #fcf9f0, #f2ecdf 100%);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, .8) inset,
+    0 -2px 0 rgba(171, 128, 47, .10) inset,
+    0 7px 0 -3px rgba(140, 110, 56, .16),
+    0 15px 34px rgba(37, 58, 40, .095),
+    0 0 24px var(--card-halo);
   transform-style: preserve-3d;
-  transform: translateY(var(--card-lift)) rotateX(calc(var(--card-tilt-x) * .65)) rotateY(calc(var(--card-tilt-y) * .65));
-  transition: transform .27s cubic-bezier(.2,.7,.3,1), box-shadow .3s, border-color .3s;
+  transform-origin: center;
+  transform: translateY(var(--card-lift)) rotateX(var(--card-tilt-x)) rotateY(var(--card-tilt-y));
+  transition: transform .26s cubic-bezier(.2,.75,.25,1), box-shadow .32s ease, border-color .32s ease;
 }
 .glow-card-shell .glow-card::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 1px;
   border: 0;
-  border-radius: inherit;
-  background: radial-gradient(ellipse at var(--card-light-x) var(--card-light-y), var(--card-light), transparent 65%);
-  opacity: .38;
+  border-radius: 16px;
   pointer-events: none;
+  background: radial-gradient(ellipse at var(--card-light-x) var(--card-light-y),
+    var(--card-shine), transparent 60%);
+  opacity: .62;
   transition: opacity .28s;
   z-index: 0;
 }
@@ -2389,281 +2394,152 @@ button,a{touch-action:manipulation}
   inset: -1px;
   padding: 1px;
   border-radius: inherit;
-  background: radial-gradient(ellipse at var(--card-light-x) var(--card-light-y), var(--card-border-hot), transparent 66%);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at var(--card-light-x) var(--card-light-y),
+      var(--card-border-hot) 0%, rgba(241, 218, 164, .65) 25%, transparent 62%),
+    linear-gradient(145deg, rgba(255,255,255,.7), transparent 45%, rgba(166,120,47,.22));
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
+  opacity: .72;
   transition: opacity .28s;
   z-index: 1;
 }
-.glow-card-shell .glow-card:hover { transform: translateY(var(--card-lift)) rotateX(calc(var(--card-tilt-x) * .65)) rotateY(calc(var(--card-tilt-y) * .65)); }
 .glow-card-shell[data-glow-active="true"] .glow-card,
 .glow-card-shell .glow-card:focus-within {
   border-color: var(--card-border-hot);
-  box-shadow: 0 10px 24px rgba(13,49,31,.10), 0 0 24px var(--card-halo);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.75) inset,
+    0 -2px 0 rgba(181,139,58,.12) inset,
+    0 11px 0 -5px rgba(144, 103, 39, .14),
+    0 25px 48px rgba(27, 51, 34, .15),
+    0 0 31px var(--card-halo);
 }
 .glow-card-shell[data-glow-active="true"] .glow-card::before,
 .glow-card-shell[data-glow-active="true"] .glow-card::after { opacity: 1; }
-.glow-card-shell .glow-card > * { position: relative; z-index: 2; }
+.glow-card-shell .glow-card > * {
+  position: relative;
+  z-index: 2;
+  backface-visibility: hidden;
+}
 .glow-card-shell .glow-card > h3,
-.glow-card-shell .glow-card > p { transform: translateZ(5px); }
+.glow-card-shell .glow-card > p { transform: translateZ(9px); }
+.glow-card-shell .glow-card > .cardtop,
+.glow-card-shell .glow-card > .avatar { transform: translateZ(17px); }
 
-/* Purpose-built programme panels: a large reading feature on the left and
-   two smaller learning tiles on the right, each with its own graphic. */
-.programmes-section .glow-card.card {
-  min-height: 195px;
-  padding: 26px 27px 23px;
-  text-align: left;
+/* Existing three programme cards — ivory bookends around the emerald focus. */
+.programmes-section .glow-card.card { min-height: 288px; }
+.programmes-section .glow-card .cardtop {
+  color: #967139;
 }
-.programmes-section .glow-card.card h3,
-.faculty-section .glow-card.person h3 {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 600;
-  letter-spacing: -.035em;
-  color: #123c2d;
+.programmes-section .glow-card .cardtop span {
+  font-size: 21px;
 }
-.programmes-section .glow-card.card h3 {
-  max-width: calc(100% - 66px);
-  font-size: clamp(23px, 2.08vw, 29px);
-  line-height: 1.16;
-  margin: 0 0 10px;
+.programmes-section .glow-card .cardtop b {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  font-size: 24px;
+  line-height: 1;
+  border-radius: 11px;
+  color: #e9cd93;
+  border: 1px solid #b99553;
+  background: radial-gradient(circle at 32% 20%, #226c51, #09382b 78%);
+  box-shadow: 0 4px 10px rgba(8, 53, 37, .19), inset 0 1px 0 rgba(235, 214, 158, .24);
 }
-.programmes-section .glow-card.card p {
-  max-width: 420px;
-  color: #4b6154;
+.programmes-section .glow-card h3 {
+  font-size: clamp(22px, 2.1vw, 26px);
+  line-height: 1.2;
+  margin: 24px 0 12px;
+}
+.programmes-section .glow-card p {
+  color: #465e50;
   font-size: 14px;
-  line-height: 1.7;
-  padding-bottom: 18px;
+  line-height: 1.75;
+  padding-bottom: 20px;
 }
 .programmes-section .glow-card .cardbottom {
-  color: #4d765e;
   margin-top: auto;
-  font-size: 10px;
-  letter-spacing: .058em;
+  border-color: rgba(176, 137, 66, .28);
   font-weight: 600;
-  line-height: 1.5;
-  padding-top: 12px;
-  border-top: 1px solid rgba(29, 88, 60, .13);
+  font-size: 9px;
+  letter-spacing: .09em;
+  color: #876327;
 }
-.programmes-section .glow-card .cardtop {
-  position: absolute;
-  top: 21px;
-  right: 25px;
-  width: 54px;
-  height: 42px;
-  z-index: 3;
-  transform: translateZ(15px);
-  pointer-events: none;
-}
-.programmes-section .glow-card .cardtop span { display: none; }
-.programmes-section .glow-card .cardtop b {
-  display: block;
-  position: relative;
-  width: 100%;
-  height: 100%;
-  font-size: 0;
-  color: transparent;
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-/* Hifz: a modern translucent open-book graphic, without fake Quranic text. */
-.programmes-section .glow-card-shell:first-child .glow-card {
-  min-height: 410px;
-  padding: 35px 34px 29px;
-  justify-content: flex-end;
-  background:
-    radial-gradient(ellipse at 82% 5%, rgba(81, 155, 105, .26), transparent 57%),
-    linear-gradient(138deg, #fcfdf7 0%, #edf5ec 100%);
-}
-.programmes-section .glow-card-shell:first-child .glow-card h3 {
-  max-width: 100%;
-  font-size: clamp(33px, 3.2vw, 45px);
-  line-height: 1.08;
-  margin: 0 0 13px;
-}
-.programmes-section .glow-card-shell:first-child .glow-card p {
-  font-size: 16px;
-  max-width: 430px;
-  padding-bottom: 0;
-  line-height: 1.65;
-}
-.programmes-section .glow-card-shell:first-child .cardbottom { margin-top: 23px; }
-.programmes-section .glow-card-shell:first-child .cardtop {
-  top: 32px;
-  right: 36px;
-  width: min(42%, 190px);
-  height: 126px;
-  transform: translateZ(18px);
-}
-.programmes-section .glow-card-shell:first-child .cardtop b::before,
-.programmes-section .glow-card-shell:first-child .cardtop b::after {
-  content: "";
-  position: absolute;
-  top: 13%;
-  width: 43.5%;
-  height: 74%;
-  border: 1px solid rgba(71, 130, 84, .72);
-  border-radius: 3px;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 10px, rgba(135, 174, 119, .35) 10px 11px, transparent 11px 17px),
-    linear-gradient(150deg, #eaf4dd 0%, #a7c7a5 100%);
-  box-shadow: 0 3px 0 rgba(117, 156, 113, .5), 0 6px 0 -1px rgba(134, 168, 129, .28), 0 10px 22px rgba(10, 66, 40, .13), inset 0 1px 0 rgba(255,255,255,.8);
-}
-.programmes-section .glow-card-shell:first-child .cardtop b::before {
-  left: 4%;
-  transform: skewY(10deg);
-  transform-origin: right bottom;
-}
-.programmes-section .glow-card-shell:first-child .cardtop b::after {
-  right: 4%;
-  transform: skewY(-10deg);
-  transform-origin: left bottom;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 10px, rgba(112, 161, 100, .35) 10px 11px, transparent 11px 17px),
-    linear-gradient(210deg, #dcebd1 0%, #9fbc9e 100%);
-}
-/* Tajweed: minimal acoustic waveform instead of a repeated decorative badge. */
 .programmes-section .glow-card.featured-card {
-  --card-edge: #1d5d47;
-  --card-light: rgba(235, 215, 145, .16);
-  --card-halo: rgba(174, 153, 86, .18);
-  --card-border-hot: #ccb47c;
+  --card-edge: rgba(215, 180, 110, .7);
+  --card-shine: rgba(232, 199, 126, .22);
+  --card-halo: rgba(168, 125, 51, .30);
+  --card-border-hot: #f2d396;
   background:
-    radial-gradient(ellipse at 94% 6%, rgba(85, 155, 105, .35), transparent 55%),
-    linear-gradient(135deg, #0b4d39 0%, #0a392d 100%);
-  box-shadow: 0 8px 20px rgba(10, 57, 36, .13);
+    radial-gradient(ellipse at 17% 0%, #24684d 0%, transparent 65%),
+    linear-gradient(145deg, #0b4937 0%, #062e25 100%);
+  box-shadow:
+    0 2px 0 rgba(225, 193, 125, .15) inset,
+    0 7px 0 -3px #153a2e,
+    0 17px 35px rgba(10, 50, 35, .25),
+    0 0 30px var(--card-halo);
 }
-.programmes-section .glow-card-shell[data-glow-active="true"] .glow-card.featured-card {
-  border-color: var(--card-border-hot);
-  box-shadow: 0 12px 26px rgba(10, 57, 36, .21), 0 0 27px rgba(185, 153, 75, .28);
-}
-.programmes-section .glow-card.featured-card h3 { color: #f9f6e9; }
-.programmes-section .glow-card.featured-card p { color: #e2ece1; }
-.programmes-section .glow-card.featured-card .cardbottom {
-  border-color: rgba(226, 214, 172, .21);
-  color: #e2c58c;
-}
+.programmes-section .glow-card.featured-card .cardtop span,
+.programmes-section .glow-card.featured-card .cardbottom { color: #e0c38c; }
+.programmes-section .glow-card.featured-card h3 { color: #fff4db; }
+.programmes-section .glow-card.featured-card p { color: #dce9de; }
 .programmes-section .glow-card.featured-card .cardtop b {
-  background:
-    linear-gradient(#e3c58b,#e3c58b) 4% center / 2px 33% no-repeat,
-    linear-gradient(#e3c58b,#e3c58b) 21% center / 2px 61% no-repeat,
-    linear-gradient(#f0d9a3,#f0d9a3) 38% center / 2px 92% no-repeat,
-    linear-gradient(#e3c58b,#e3c58b) 55% center / 2px 65% no-repeat,
-    linear-gradient(#e3c58b,#e3c58b) 72% center / 2px 43% no-repeat,
-    linear-gradient(#e3c58b,#e3c58b) 89% center / 2px 24% no-repeat;
-  filter: drop-shadow(0 0 6px rgba(231, 190, 110, .46));
+  color: #214130;
+  background: linear-gradient(145deg, #efd7a0, #c9a45c);
+  box-shadow: 0 4px 22px rgba(211, 171, 94, .32), inset 0 1px 0 #fff1ce;
 }
-/* School education: a crisp, layered-study-papers mark. */
-.programmes-section .glow-card-shell:last-child .cardtop b::before,
-.programmes-section .glow-card-shell:last-child .cardtop b::after {
-  content: "";
-  position: absolute;
-  border: 1px solid #699577;
-  background: #e2ecdd;
-  width: 30px;
-  height: 34px;
-  border-radius: 2px;
-}
-.programmes-section .glow-card-shell:last-child .cardtop b::before {
-  top: 3px;
-  left: 6px;
-  transform: rotate(-9deg);
-  background: #dae8d8;
-}
-.programmes-section .glow-card-shell:last-child .cardtop b::after {
-  top: 9px;
-  left: 19px;
-  transform: rotate(8deg);
-  background:
-    repeating-linear-gradient(0deg, transparent 0 6px, #90ae92 6px 7px, transparent 7px 10px),
-    #f1f5e9;
+.programmes-section .glow-card.featured-card::after { opacity: .9; }
+.programmes-section .glow-card-shell[data-glow-active="true"] .featured-card {
+  box-shadow:
+    0 2px 0 rgba(225, 193, 125, .23) inset,
+    0 9px 0 -4px #153a2e,
+    0 29px 53px rgba(6, 45, 31, .29),
+    0 0 38px rgba(205, 167, 90, .32);
 }
 
-/* Faculty uses a compact editorial directory, with monogram tiles and roles
-   in a clearly ordered row instead of portrait badges or plaque cards. */
-.faculty-section .people {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  max-width: 970px;
-  margin-inline: auto;
-}
-.faculty-section .glow-card-shell[data-glow-active="true"] { --card-lift: -3px; }
+/* Faculty cards retain their names, roles and Arabic letter medallions. */
 .faculty-section .glow-card.person {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) minmax(0, .79fr);
-  align-items: center;
-  gap: 18px;
-  padding: 15px 23px 15px 15px;
-  min-height: 94px;
-  height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(110deg, #edf3e9 0%, #fcfcf7 40%);
-  border-left: 2px solid #518467;
-  text-align: left;
-  transform: translateY(var(--card-lift)) rotateX(calc(var(--card-tilt-x) * .30)) rotateY(calc(var(--card-tilt-y) * .25));
+  min-height: 254px;
+  padding: 31px 24px 24px;
+  --card-halo: rgba(166, 129, 61, .15);
 }
-.faculty-section .glow-card.person .avatar {
-  width: 64px;
-  height: 64px;
-  margin: 0;
-  border: none;
-  border-radius: 3px;
-  color: #e3c88e;
-  background: linear-gradient(148deg, #1d674b, #0c4233);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 4px 11px rgba(17,65,40,.14);
-  font-size: 32px;
-  line-height: 1;
-  transform: translateZ(8px);
+.faculty-section .glow-card .avatar {
+  width: 78px;
+  height: 78px;
+  margin-bottom: 20px;
+  background: radial-gradient(circle at 35% 23%, #28795b, #124d38 46%, #062d24 95%);
+  border-color: #c5a35f;
+  box-shadow:
+    0 0 0 5px rgba(201,164,92,.16),
+    0 0 0 6px rgba(201,164,92,.25),
+    0 8px 15px rgba(14,60,42,.17),
+    0 0 25px rgba(188,147,68,.23),
+    inset 0 1px 4px rgba(255,229,158,.24);
 }
-.faculty-section .glow-card.person h3 {
-  grid-column: 2;
-  margin: 0;
-  font-size: clamp(18px, 1.8vw, 21px);
-  line-height: 1.25;
+.faculty-section .glow-card h3 {
+  font-size: clamp(19px, 1.8vw, 22px);
+  line-height: 1.3;
+  color: #0d4837;
 }
-.faculty-section .glow-card.person p {
-  grid-column: 3;
-  margin: 0;
+.faculty-section .glow-card p {
+  color: #4e6555;
   font-size: 13px;
-  line-height: 1.5;
-  color: #4f6957;
-  text-align: right;
+  line-height: 1.7;
 }
-.faculty-section .glow-card .person-rule { display: none; }
-.faculty-section .glow-card-shell[data-glow-active="true"] .glow-card.person {
-  border-left-color: #c0ad72;
-}
+.faculty-section .glow-card .person-rule { padding-top: 18px; color: #a47a35; }
 
-@media (max-width: 900px) and (min-width: 601px) {
-  .programmes-section .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: auto auto;
-  }
-  .programmes-section .glow-card-shell:first-child { grid-column: 1 / -1; grid-row: auto; }
-  .programmes-section .glow-card-shell:first-child .glow-card { min-height: 300px; }
-}
 @media (max-width: 800px) {
-  .programmes-section .glow-card.card { padding: 23px 22px 20px; }
-  .programmes-section .glow-card.card h3 { font-size: 24px; }
-  .programmes-section .glow-card .cardtop { top: 20px; right: 21px; width: 46px; height: 40px; }
-  .programmes-section .glow-card-shell:first-child .glow-card { padding: 116px 25px 26px; }
-  .programmes-section .glow-card-shell:first-child .glow-card h3 { font-size: clamp(32px, 5vw, 40px); }
-  .programmes-section .glow-card-shell:first-child .glow-card p { font-size: 15px; }
-  .programmes-section .glow-card-shell:first-child .cardtop { top: 22px; right: 25px; width: 116px; height: 81px; }
-  .faculty-section .glow-card.person { grid-template-columns: 57px minmax(0, 1fr); grid-template-rows: auto auto; gap: 4px 14px; padding: 15px; }
-  .faculty-section .glow-card.person .avatar { grid-column: 1; grid-row: 1 / 3; width: 57px; height: 57px; }
-  .faculty-section .glow-card.person h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 18px; }
-  .faculty-section .glow-card.person p { grid-column: 2; grid-row: 2; align-self: start; text-align: left; }
-}
-@media (max-width: 600px) {
-  .programmes-section .cards { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto; }
-  .programmes-section .glow-card-shell:first-child { grid-row: auto; }
+  .programmes-section .cards, .faculty-section .people {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+  }
+  .glow-card-shell .glow-card { padding: 24px 23px 23px; border-radius: 15px; }
   .programmes-section .glow-card.card { min-height: 0; }
-  .programmes-section .glow-card-shell:first-child .glow-card { min-height: 300px; }
-  .faculty-section .people { gap: 8px; }
+  .programmes-section .glow-card h3 { margin-top: 17px; }
+  .programmes-section .glow-card p { padding-bottom: 17px; }
+  .faculty-section .glow-card.person { min-height: 220px; }
 }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .glow-card-shell .glow-card,
